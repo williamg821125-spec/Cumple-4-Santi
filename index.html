@@ -79,7 +79,7 @@ try{ if(location.hash) history.replaceState(null,'',location.pathname+location.s
 #spConf{position:absolute;inset:0;pointer-events:none;z-index:2}
 
 /* ===== PARRILLA DE SALIDA F1 ===== */
-.grid-wrap{position:relative;margin:6px -6px 0;padding:14px 19px 26px;border-radius:16px;overflow:hidden;isolation:isolate;
+.grid-wrap{position:relative;margin:6px -6px 0;padding:14px 10px 26px;border-radius:16px;overflow:hidden;isolation:isolate;
  background:radial-gradient(70% 30% at 50% 0%,rgba(255,209,0,.10),transparent 70%),linear-gradient(180deg,#2b2e36 0%,#1e2128 50%,#15171c 100%);
  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 -40px 50px rgba(0,0,0,.4)}
 .grid-wrap:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.6;background:radial-gradient(rgba(255,255,255,.07) .8px,transparent 1.2px) 0 0/5px 5px,radial-gradient(rgba(0,0,0,.35) 1px,transparent 1.6px) 2px 3px/7px 7px}
@@ -88,7 +88,7 @@ try{ if(location.hash) history.replaceState(null,'',location.pathname+location.s
 .grid-wrap .kerb.l{left:0}.grid-wrap .kerb.r{right:0}
 .grid-wrap .edge{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.75)}
 .grid-wrap .edge.l{left:14px}.grid-wrap .edge.r{right:14px}
-.startline{height:10px;margin:0 -19px 4px;background:repeating-conic-gradient(#f5f5f5 0 25%,#111 0 50%) 0 0/10px 10px;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.startline{height:10px;margin:0 -10px 4px;background:repeating-conic-gradient(#f5f5f5 0 25%,#111 0 50%) 0 0/10px 10px;box-shadow:0 2px 0 rgba(0,0,0,.4)}
 .grid-title{text-align:center;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:9.5px;letter-spacing:.28em;color:rgba(255,255,255,.55);margin:6px 0 16px}
 #famList{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;row-gap:16px;padding-bottom:44px}
 #famList li.slot{position:relative;z-index:0;display:flex;align-items:center;gap:8px;min-height:84px;padding:8px 6px 4px 8px}
@@ -944,7 +944,6 @@ Ranking en vivo · <span class="text-green-400">TOP 5</span></h3>
 </h4>
 <p class="text-[11px] text-gray-400 mb-3">Ya confirmaron que vienen a la fiesta de Santi 🎉</p>
 <div class="grid-wrap">
-<span class="kerb l"></span><span class="kerb r"></span><span class="edge l"></span><span class="edge r"></span>
 <div class="startline"></div><div class="grid-title">LÍNEA DE SALIDA · GRAN PRIX DE SANTI</div>
 <ul id="famList"><li class="text-[11px] text-gray-500">Cargando familias…</li></ul>
 </div>
