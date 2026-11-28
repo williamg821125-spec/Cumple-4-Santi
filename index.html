@@ -718,10 +718,7 @@ body{padding-top:env(safe-area-inset-top,0px)}
 <img alt="Santiago, piloto oficial" class="relative z-10 w-full h-full object-contain drop-shadow-[0_8px_14px_rgba(0,0,0,.6)] foto-protegida" src="santi.webp" draggable="false" oncontextmenu="return false"/>
 <div class="foto-escudo" aria-hidden="true"></div>
 <!-- Escudería de la familia de Santi -->
-<div style="position:absolute;z-index:30;right:-66px;bottom:44px;display:flex;flex-direction:column;align-items:center;transform:rotate(8deg)" aria-label="Escudería García Zúñiga">
-<span id="logoCasa" style="display:inline-flex;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))"></span>
-<span class="font-racing" style="margin-top:-2px;font-size:8.5px;line-height:1.05;font-weight:700;letter-spacing:.06em;color:#fff;background:rgba(0,0,0,.7);border:1px solid #ffd100;border-radius:6px;padding:2px 5px;text-align:center;white-space:nowrap">ESCUDERÍA<br><span style="color:#ffd100">GARCÍA ZÚÑIGA</span></span>
-</div>
+<div style="position:absolute;z-index:30;right:-70px;bottom:22px;transform:rotate(7deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.65))" aria-label="Escudería García Zúñiga"><span id="logoCasa" style="display:inline-flex"></span></div>
 
 <!-- Badge Piloto VIP con respiro -->
 <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 z-20 bg-gradient-to-r from-red-600 via-orange-500 to-yellow-400 text-neutral-950 font-racing font-black text-[11px] px-4 py-1.5 rounded-full uppercase border-2 border-white shadow-2xl whitespace-nowrap tracking-wider group-hover:scale-105 transition-transform" style="bottom:-6px">
@@ -2005,8 +2002,46 @@ function gpOver(){
 var gpRankLoading=false;
 function reingresar(){var st=document.getElementById('reMsg');entrarConCodigo((document.getElementById('reNum')||{}).value,(document.getElementById('reFam')||{}).value,st).then(function(ok){if(ok&&typeof abrirSeccion==='function')setTimeout(function(){abrirSeccion('gameSection');},800);});}
 function renderRanking(data){var top=(data&&data.top)||[];try{var wb=document.getElementById('gpWinner');if(wb){if(!gpAbierto()&&top.length){wb.innerHTML='<div style="font-size:10px;letter-spacing:.2em;color:#fde68a" class="font-racing font-bold">🏆 FAMILIA GANADORA</div><div class="font-racing font-black" style="font-size:22px;color:#fff;margin-top:2px">'+famDisp(String(top[0].familia).replace(/[<>&"]/g,''))+'</div><div style="font-size:12px;color:#fde047">'+top[0].puntaje+' pts · ¡El premio se entrega en la fiesta!</div>';wb.style.display='block';}else{wb.style.display='none';}}}catch(e){}var med=['#ffd100','#c9d2e3','#e6873c'];var html;if(!top.length){html='<li class="text-[11px] text-gray-500">Aún no hay puntajes de familias. ¡Sé la primera!</li>';}else{html=top.map(function(f,i){return '<li class="flex items-center gap-2 bg-black/50 rounded-lg px-2.5 py-1.5"><span class="font-racing font-black text-sm w-5 text-center" style="color:'+(med[i]||'#8aa')+'">'+(i+1)+'</span><span class="flex-1 text-xs text-white truncate">'+famDisp(String(f.familia).replace(/[<>&"]/g,''))+'</span><span class="font-racing font-black text-sm text-orange-400">'+f.puntaje+'</span></li>';}).join('');}['gpLiveBoard','gpLiveBoard2'].forEach(function(idv){var el=document.getElementById(idv);if(el)el.innerHTML=html;});try{renderFamilias(data);}catch(e){}}
-function famLogoCasa(sz){sz=sz||30;var pts=[];for(var k=0;k<16;k++){var a=-Math.PI/2+k*Math.PI/8,rr=k%2?19.5:23;pts.push((24+Math.cos(a)*rr).toFixed(2)+' '+(24+Math.sin(a)*rr).toFixed(2));}
-return '<svg viewBox="0 0 48 48" width="'+sz+'" height="'+sz+'" aria-hidden="true" style="flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))"><defs><linearGradient id="flCasa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd100"/><stop offset=".55" stop-color="#ff6a00"/><stop offset="1" stop-color="#e10600"/></linearGradient></defs><path d="M'+pts.join(' L')+'Z" fill="url(#flCasa)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><g transform="translate(24 25) scale(.8) translate(-24 -24)"><path d="M24 15 C19 12 13 12 8 14 V35 C13 33 19 33 24 36Z" fill="#fff"/><path d="M24 15 C29 12 35 12 40 14 V35 C35 33 29 33 24 36Z" fill="#fff"/><path d="M24 15 V36" stroke="#b34700" stroke-width="1.6"/><path d="M11 31 C15 29 17 23 21 22 S27 26 30 21 S35 16 37 17" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round"/><path d="M11 31 C15 29 17 23 21 22 S27 26 30 21 S35 16 37 17" fill="none" stroke="#ffd100" stroke-width="1" stroke-dasharray="2 2" stroke-linecap="round"/></g></svg>';}
+function famLogoCasa(sz){sz=sz||64;var u='cz'+Math.floor(Math.random()*1e6);
+return '<svg viewBox="0 0 200 200" width="'+sz+'" height="'+sz+'" aria-hidden="true" style="flex:none;overflow:visible">'+
+'<defs>'+
+'<linearGradient id="'+u+'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c4"/><stop offset=".35" stop-color="#ffd23f"/><stop offset=".6" stop-color="#d48a00"/><stop offset="1" stop-color="#ffe27a"/></linearGradient>'+
+'<linearGradient id="'+u+'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a8a"/><stop offset="1" stop-color="#040b24"/></linearGradient>'+
+'<linearGradient id="'+u+'w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd100"/><stop offset=".5" stop-color="#ff6a00"/><stop offset="1" stop-color="#e10600"/></linearGradient>'+
+'<radialGradient id="'+u+'l" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#fff7cc" stop-opacity="1"/><stop offset=".45" stop-color="#ffd23f" stop-opacity=".55"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>'+
+'<linearGradient id="'+u+'r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4466"/><stop offset="1" stop-color="#11162a"/></linearGradient>'+
+'<clipPath id="'+u+'c"><path d="M100 30 L150 44 C150 100 134 132 100 152 C66 132 50 100 50 44Z"/></clipPath>'+
+'</defs>'+
+/* alas de velocidad */
+'<g fill="url(#'+u+'w)" stroke="#5a1a00" stroke-width="2" stroke-linejoin="round">'+
+'<path d="M54 62 L8 52 L22 64 L2 70 L24 78 L8 88 L34 90 L22 102 L56 98Z"/>'+
+'<path d="M146 62 L192 52 L178 64 L198 70 L176 78 L192 88 L166 90 L178 102 L144 98Z"/></g>'+
+/* escudo con borde dorado doble */
+'<path d="M100 22 L158 38 C158 104 140 140 100 164 C60 140 42 104 42 38Z" fill="url(#'+u+'g)" stroke="#5a3200" stroke-width="2.5"/>'+
+'<path d="M100 30 L150 44 C150 100 134 132 100 152 C66 132 50 100 50 44Z" fill="url(#'+u+'f)"/>'+
+'<g clip-path="url(#'+u+'c)">'+
+/* rayos de luz desde el libro (lámpara) */
+'<g fill="#ffd23f" opacity=".22"><path d="M100 84 L60 30 L76 30Z"/><path d="M100 84 L92 28 L108 28Z"/><path d="M100 84 L124 30 L140 30Z"/><path d="M100 84 L44 52 L50 64Z"/><path d="M100 84 L156 52 L150 64Z"/></g>'+
+'<circle cx="100" cy="80" r="42" fill="url(#'+u+'l)"/>'+
+/* pista que sale del libro hacia el frente */
+'<path d="M93 92 L107 92 L132 156 L68 156Z" fill="url(#'+u+'r)"/>'+
+'<path d="M93 92 L68 156" stroke="#fff" stroke-width="2"/><path d="M107 92 L132 156" stroke="#fff" stroke-width="2"/>'+
+'<path d="M100 96 L100 156" stroke="#ffd23f" stroke-width="2.4" stroke-dasharray="6 6"/>'+
+/* bandera a cuadros al fondo */
+'<g transform="translate(118 40) rotate(12)"><rect x="0" y="0" width="2" height="26" fill="#ddd"/><rect x="2" y="1" width="18" height="12" fill="#fff"/><path fill="#111" d="M2 1h4.5v4H2zM11 1h4.5v4H11zM6.5 5H11v4H6.5zM15.5 5H20v4h-4.5zM2 9h4.5v4H2zM11 9h4.5v4H11z"/></g>'+
+'</g>'+
+/* libro abierto */
+'<path d="M100 70 C88 62 72 60 58 64 L58 94 C72 90 88 92 100 100Z" fill="#fff" stroke="#5a3200" stroke-width="2"/>'+
+'<path d="M100 70 C112 62 128 60 142 64 L142 94 C128 90 112 92 100 100Z" fill="#fff4d6" stroke="#5a3200" stroke-width="2"/>'+
+'<path d="M100 70 V100" stroke="#5a3200" stroke-width="2.4"/>'+
+'<g stroke="#9aa0ad" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M66 72 Q80 69 92 74"/><path d="M66 79 Q80 76 92 81"/><path d="M66 86 Q80 83 92 88"/><path d="M108 74 Q120 69 134 72"/><path d="M108 81 Q120 76 134 79"/><path d="M108 88 Q120 83 134 86"/></g>'+
+/* placa #4 arriba */
+'<g transform="translate(100 24)"><rect x="-17" y="-13" width="34" height="22" rx="5" fill="#e10600" stroke="#fff" stroke-width="2.5"/><text x="0" y="4.5" text-anchor="middle" font-family="Chakra Petch,Impact,Arial" font-weight="900" font-style="italic" font-size="17" fill="#fff">#4</text></g>'+
+/* cinta con el nombre */
+'<g transform="translate(100 166)"><path d="M-80 -6 L-68 -14 L-68 10 L-80 18 L-72 6Z" fill="#a30500"/><path d="M80 -6 L68 -14 L68 10 L80 18 L72 6Z" fill="#a30500"/>'+
+'<path d="M-70 -16 L70 -16 L64 12 L-76 12Z" fill="url(#'+u+'w)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>'+
+'<text x="-3" y="4.5" text-anchor="middle" font-family="Chakra Petch,Impact,Arial" font-weight="900" font-style="italic" font-size="15.5" fill="#fff" stroke="#5a1a00" stroke-width=".6" letter-spacing=".5">GARCÍA ZÚÑIGA</text></g>'+
+'</svg>';}
 function famNorm(s){s=String(s||'').toLowerCase();try{s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');}catch(e){}s=s.replace(/[^a-z0-9ñ ]/g,' ').replace(/\s+/g,' ').trim().replace(/^(la )?(familia|flia|fam)\.? /,'');return s.trim();}
 function famIdx(name){var L=window.__famList||[],k=famNorm(name);for(var i=0;i<L.length;i++){if(famNorm(L[i])===k)return i;}return L.length;}
 var __famLogoCache={};
@@ -2308,5 +2343,5 @@ function spModal(fam){var m=document.getElementById('spModal');if(!m){m=document
  try{[523,659,784,1047,1319].forEach(function(f,i){setTimeout(function(){playBeep(f,.12)},i*110)})}catch(e){}}
 (function(){try{if(gpEsSorpresa())spDecorar();}catch(e){}})();
 </script>
-<script>try{document.getElementById('logoCasa').innerHTML=famLogoCasa(64);}catch(e){}</script>
+<script>try{document.getElementById('logoCasa').innerHTML=famLogoCasa(108);}catch(e){}</script>
 </body></html>
