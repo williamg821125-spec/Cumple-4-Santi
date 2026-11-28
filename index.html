@@ -713,17 +713,18 @@ body{padding-top:env(safe-area-inset-top,0px)}
 <!-- AVATAR DE SANTIAGO (movido debajo del registro) -->
 <div class="my-1">
 <!-- 3. AVATAR CIRCULAR VIP DE SANTIAGO (BAJADO CON MT-6 Y SEPARADO DE LA TARJETA SUPERIOR) -->
-<div class="relative mx-auto w-52 h-52 mt-1 mb-3 cursor-pointer group" onclick="playEngineRev(); playHornSound();">
+<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:4px auto 12px">
+<div class="relative cursor-pointer group" style="width:184px;height:184px;flex:none" onclick="playEngineRev(); playHornSound();">
 <div class="absolute inset-4 rounded-full animate-nitro-glow" style="background:radial-gradient(circle,rgba(255,106,0,.55),rgba(10,70,255,.25) 60%,transparent 72%)"></div>
 <img alt="Santiago, piloto oficial" class="relative z-10 w-full h-full object-contain drop-shadow-[0_8px_14px_rgba(0,0,0,.6)] foto-protegida" src="santi.webp" draggable="false" oncontextmenu="return false"/>
 <div class="foto-escudo" aria-hidden="true"></div>
-<!-- Escudería de la familia de Santi -->
-<div style="position:absolute;z-index:30;right:-70px;bottom:22px;transform:rotate(7deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.65))" aria-label="Escudería García Zúñiga"><span id="logoCasa" style="display:inline-flex"></span></div>
 
 <!-- Badge Piloto VIP con respiro -->
 <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 z-20 bg-gradient-to-r from-red-600 via-orange-500 to-yellow-400 text-neutral-950 font-racing font-black text-[11px] px-4 py-1.5 rounded-full uppercase border-2 border-white shadow-2xl whitespace-nowrap tracking-wider group-hover:scale-105 transition-transform" style="bottom:-6px">
           <i class="fa-solid fa-flag-checkered"></i> PILOTO VIP #4 <i class="fa-solid fa-flag-checkered"></i>
         </div>
+</div>
+<div style="flex:none;display:flex;flex-direction:column;align-items:center" aria-label="Escudería García Zúñiga"><span id="logoCasa" style="display:inline-flex;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6))"></span></div>
 </div>
 </div>
 
@@ -2002,45 +2003,53 @@ function gpOver(){
 var gpRankLoading=false;
 function reingresar(){var st=document.getElementById('reMsg');entrarConCodigo((document.getElementById('reNum')||{}).value,(document.getElementById('reFam')||{}).value,st).then(function(ok){if(ok&&typeof abrirSeccion==='function')setTimeout(function(){abrirSeccion('gameSection');},800);});}
 function renderRanking(data){var top=(data&&data.top)||[];try{var wb=document.getElementById('gpWinner');if(wb){if(!gpAbierto()&&top.length){wb.innerHTML='<div style="font-size:10px;letter-spacing:.2em;color:#fde68a" class="font-racing font-bold">🏆 FAMILIA GANADORA</div><div class="font-racing font-black" style="font-size:22px;color:#fff;margin-top:2px">'+famDisp(String(top[0].familia).replace(/[<>&"]/g,''))+'</div><div style="font-size:12px;color:#fde047">'+top[0].puntaje+' pts · ¡El premio se entrega en la fiesta!</div>';wb.style.display='block';}else{wb.style.display='none';}}}catch(e){}var med=['#ffd100','#c9d2e3','#e6873c'];var html;if(!top.length){html='<li class="text-[11px] text-gray-500">Aún no hay puntajes de familias. ¡Sé la primera!</li>';}else{html=top.map(function(f,i){return '<li class="flex items-center gap-2 bg-black/50 rounded-lg px-2.5 py-1.5"><span class="font-racing font-black text-sm w-5 text-center" style="color:'+(med[i]||'#8aa')+'">'+(i+1)+'</span><span class="flex-1 text-xs text-white truncate">'+famDisp(String(f.familia).replace(/[<>&"]/g,''))+'</span><span class="font-racing font-black text-sm text-orange-400">'+f.puntaje+'</span></li>';}).join('');}['gpLiveBoard','gpLiveBoard2'].forEach(function(idv){var el=document.getElementById(idv);if(el)el.innerHTML=html;});try{renderFamilias(data);}catch(e){}}
-function famLogoCasa(sz){sz=sz||64;var u='cz'+Math.floor(Math.random()*1e6);
+function famLogoCasa(sz){sz=sz||64;var u='cz'+Math.floor(Math.random()*1e6),F='Chakra Petch,Impact,Arial';
+function wing(s){return '<g transform="'+(s<0?'translate(200 0) scale(-1 1)':'')+'">'+
+ '<path d="M58 58 C40 50 20 46 4 48 C16 54 24 58 30 62 C18 62 8 66 2 72 C16 72 28 72 36 74 C26 78 18 84 14 92 C28 88 42 86 56 88Z" fill="url(#'+u+'wd)" stroke="#4a1500" stroke-width="2" stroke-linejoin="round"/>'+
+ '<path d="M58 62 C44 58 30 58 18 60 C28 64 34 66 40 68 C30 70 24 74 20 80 C32 78 44 78 56 80Z" fill="url(#'+u+'wl)"/>'+
+ '<path d="M20 52 L50 58 M12 68 L48 70 M22 84 L50 82" stroke="#fff3b0" stroke-width="1.2" opacity=".55" fill="none"/></g>';}
 return '<svg viewBox="0 0 200 200" width="'+sz+'" height="'+sz+'" aria-hidden="true" style="flex:none;overflow:visible">'+
 '<defs>'+
-'<linearGradient id="'+u+'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c4"/><stop offset=".35" stop-color="#ffd23f"/><stop offset=".6" stop-color="#d48a00"/><stop offset="1" stop-color="#ffe27a"/></linearGradient>'+
-'<linearGradient id="'+u+'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a8a"/><stop offset="1" stop-color="#040b24"/></linearGradient>'+
-'<linearGradient id="'+u+'w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd100"/><stop offset=".5" stop-color="#ff6a00"/><stop offset="1" stop-color="#e10600"/></linearGradient>'+
-'<radialGradient id="'+u+'l" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#fff7cc" stop-opacity="1"/><stop offset=".45" stop-color="#ffd23f" stop-opacity=".55"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>'+
-'<linearGradient id="'+u+'r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4466"/><stop offset="1" stop-color="#11162a"/></linearGradient>'+
-'<clipPath id="'+u+'c"><path d="M100 30 L150 44 C150 100 134 132 100 152 C66 132 50 100 50 44Z"/></clipPath>'+
+'<linearGradient id="'+u+'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset=".25" stop-color="#ffd84a"/><stop offset=".5" stop-color="#b87400"/><stop offset=".75" stop-color="#ffe27a"/><stop offset="1" stop-color="#9a5e00"/></linearGradient>'+
+'<linearGradient id="'+u+'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123aa8"/><stop offset=".55" stop-color="#071a5c"/><stop offset="1" stop-color="#030a26"/></linearGradient>'+
+'<linearGradient id="'+u+'wd" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#e10600"/><stop offset=".6" stop-color="#ff6a00"/><stop offset="1" stop-color="#ffd100"/></linearGradient>'+
+'<linearGradient id="'+u+'wl" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ff9d00"/><stop offset="1" stop-color="#fff0a0"/></linearGradient>'+
+'<radialGradient id="'+u+'l" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe6"/><stop offset=".35" stop-color="#ffe27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>'+
+'<linearGradient id="'+u+'r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2a4d"/><stop offset="1" stop-color="#3b4670"/></linearGradient>'+
+'<linearGradient id="'+u+'rb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b80500"/><stop offset=".5" stop-color="#ff2a10"/><stop offset="1" stop-color="#b80500"/></linearGradient>'+
+'<linearGradient id="'+u+'pg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3ead2"/><stop offset=".85" stop-color="#ffffff"/><stop offset="1" stop-color="#e6d7ad"/></linearGradient>'+
+'<linearGradient id="'+u+'pr" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#f3ead2"/><stop offset=".85" stop-color="#ffffff"/><stop offset="1" stop-color="#e6d7ad"/></linearGradient>'+
+'<clipPath id="'+u+'c"><path d="M100 36 L148 49 C148 102 133 133 100 152 C67 133 52 102 52 49Z"/></clipPath>'+
 '</defs>'+
-/* alas de velocidad */
-'<g fill="url(#'+u+'w)" stroke="#5a1a00" stroke-width="2" stroke-linejoin="round">'+
-'<path d="M54 62 L8 52 L22 64 L2 70 L24 78 L8 88 L34 90 L22 102 L56 98Z"/>'+
-'<path d="M146 62 L192 52 L178 64 L198 70 L176 78 L192 88 L166 90 L178 102 L144 98Z"/></g>'+
-/* escudo con borde dorado doble */
-'<path d="M100 22 L158 38 C158 104 140 140 100 164 C60 140 42 104 42 38Z" fill="url(#'+u+'g)" stroke="#5a3200" stroke-width="2.5"/>'+
-'<path d="M100 30 L150 44 C150 100 134 132 100 152 C66 132 50 100 50 44Z" fill="url(#'+u+'f)"/>'+
+wing(1)+wing(-1)+
+'<path d="M100 24 L160 40 C160 108 141 143 100 168 C59 143 40 108 40 40Z" fill="#3a2200" transform="translate(0 3)" opacity=".55"/>'+
+'<path d="M100 24 L160 40 C160 108 141 143 100 168 C59 143 40 108 40 40Z" fill="url(#'+u+'g)" stroke="#4a2a00" stroke-width="2"/>'+
+'<path d="M100 29 L155 43.5 C155 105 137 138 100 161" fill="none" stroke="#fff8d0" stroke-width="1.6" opacity=".7"/>'+
+'<path d="M100 36 L148 49 C148 102 133 133 100 152 C67 133 52 102 52 49Z" fill="url(#'+u+'f)" stroke="#4a2a00" stroke-width="1.5"/>'+
 '<g clip-path="url(#'+u+'c)">'+
-/* rayos de luz desde el libro (lámpara) */
-'<g fill="#ffd23f" opacity=".22"><path d="M100 84 L60 30 L76 30Z"/><path d="M100 84 L92 28 L108 28Z"/><path d="M100 84 L124 30 L140 30Z"/><path d="M100 84 L44 52 L50 64Z"/><path d="M100 84 L156 52 L150 64Z"/></g>'+
-'<circle cx="100" cy="80" r="42" fill="url(#'+u+'l)"/>'+
-/* pista que sale del libro hacia el frente */
-'<path d="M93 92 L107 92 L132 156 L68 156Z" fill="url(#'+u+'r)"/>'+
-'<path d="M93 92 L68 156" stroke="#fff" stroke-width="2"/><path d="M107 92 L132 156" stroke="#fff" stroke-width="2"/>'+
-'<path d="M100 96 L100 156" stroke="#ffd23f" stroke-width="2.4" stroke-dasharray="6 6"/>'+
-/* bandera a cuadros al fondo */
-'<g transform="translate(118 40) rotate(12)"><rect x="0" y="0" width="2" height="26" fill="#ddd"/><rect x="2" y="1" width="18" height="12" fill="#fff"/><path fill="#111" d="M2 1h4.5v4H2zM11 1h4.5v4H11zM6.5 5H11v4H6.5zM15.5 5H20v4h-4.5zM2 9h4.5v4H2zM11 9h4.5v4H11z"/></g>'+
+'<g fill="#ffe27a" opacity=".2">'+[...Array(9)].map((_,i)=>{const a=(-160+i*17.5)*Math.PI/180,b=a+0.11,R=110;return '<path d="M100 82 L'+(100+Math.cos(a)*R).toFixed(1)+' '+(82+Math.sin(a)*R).toFixed(1)+' L'+(100+Math.cos(b)*R).toFixed(1)+' '+(82+Math.sin(b)*R).toFixed(1)+'Z"/>';}).join('')+'</g>'+
+'<circle cx="100" cy="80" r="38" fill="url(#'+u+'l)"/>'+
+'<path d="M95 96 L105 96 L136 156 L64 156Z" fill="url(#'+u+'r)"/>'+
+'<path d="M95 96 L64 156 M105 96 L136 156" stroke="#e5e7eb" stroke-width="2.2"/>'+
+'<path d="M100 100 L100 108 M100 115 L100 126 M100 134 L100 152" stroke="#ffd100" stroke-width="3" stroke-linecap="round"/>'+
+'<path d="M64 156 L95 96" stroke="#ff6a00" stroke-width="5" stroke-dasharray="5 5" opacity=".9"/><path d="M136 156 L105 96" stroke="#ff6a00" stroke-width="5" stroke-dasharray="5 5" opacity=".9"/>'+
 '</g>'+
-/* libro abierto */
-'<path d="M100 70 C88 62 72 60 58 64 L58 94 C72 90 88 92 100 100Z" fill="#fff" stroke="#5a3200" stroke-width="2"/>'+
-'<path d="M100 70 C112 62 128 60 142 64 L142 94 C128 90 112 92 100 100Z" fill="#fff4d6" stroke="#5a3200" stroke-width="2"/>'+
-'<path d="M100 70 V100" stroke="#5a3200" stroke-width="2.4"/>'+
-'<g stroke="#9aa0ad" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M66 72 Q80 69 92 74"/><path d="M66 79 Q80 76 92 81"/><path d="M66 86 Q80 83 92 88"/><path d="M108 74 Q120 69 134 72"/><path d="M108 81 Q120 76 134 79"/><path d="M108 88 Q120 83 134 86"/></g>'+
-/* placa #4 arriba */
-'<g transform="translate(100 24)"><rect x="-17" y="-13" width="34" height="22" rx="5" fill="#e10600" stroke="#fff" stroke-width="2.5"/><text x="0" y="4.5" text-anchor="middle" font-family="Chakra Petch,Impact,Arial" font-weight="900" font-style="italic" font-size="17" fill="#fff">#4</text></g>'+
-/* cinta con el nombre */
-'<g transform="translate(100 166)"><path d="M-80 -6 L-68 -14 L-68 10 L-80 18 L-72 6Z" fill="#a30500"/><path d="M80 -6 L68 -14 L68 10 L80 18 L72 6Z" fill="#a30500"/>'+
-'<path d="M-70 -16 L70 -16 L64 12 L-76 12Z" fill="url(#'+u+'w)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>'+
-'<text x="-3" y="4.5" text-anchor="middle" font-family="Chakra Petch,Impact,Arial" font-weight="900" font-style="italic" font-size="15.5" fill="#fff" stroke="#5a1a00" stroke-width=".6" letter-spacing=".5">GARCÍA ZÚÑIGA</text></g>'+
+'<g transform="translate(0 -2)">'+
+'<path d="M100 72 C89 64 74 62 60 66 L60 96 C74 92 89 94 100 102Z" fill="#d9b25a"/>'+
+'<path d="M100 72 C111 64 126 62 140 66 L140 96 C126 92 111 94 100 102Z" fill="#d9b25a"/>'+
+'<path d="M100 70 C89 62 74 60 61 63 L61 93 C74 89 89 91 100 99Z" fill="url(#'+u+'pg)" stroke="#6b4400" stroke-width="1.4"/>'+
+'<path d="M100 70 C111 62 126 60 139 63 L139 93 C126 89 111 91 100 99Z" fill="url(#'+u+'pr)" stroke="#6b4400" stroke-width="1.4"/>'+
+'<path d="M100 70 V99" stroke="#8a5a00" stroke-width="2"/>'+
+'<g stroke="#9aa3b5" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M68 70 Q80 67 92 72"/><path d="M68 76 Q80 73 92 78"/><path d="M68 82 Q80 79 92 84"/><path d="M68 88 Q78 85 86 88"/><path d="M108 72 Q120 67 132 70"/><path d="M108 78 Q120 73 132 76"/><path d="M108 84 Q120 79 132 82"/><path d="M114 88 Q122 85 132 88"/></g>'+
+'<path d="M96 99 Q100 112 104 99" fill="#e10600"/>'+
+'</g>'+
+'<g transform="translate(100 30)"><circle r="17" fill="#fff" stroke="#4a2a00" stroke-width="2"/><circle r="13.5" fill="#e10600"/><text y="6" text-anchor="middle" font-family="'+F+'" font-weight="900" font-style="italic" font-size="17" fill="#fff">4</text></g>'+
+'<g transform="translate(100 170)">'+
+'<path d="M-86 -4 L-70 -12 L-70 12 L-86 20 L-77 8Z" fill="#7a0300"/><path d="M86 -4 L70 -12 L70 12 L86 20 L77 8Z" fill="#7a0300"/>'+
+'<path d="M-70 -12 L-62 -6 L-62 12 L-70 12Z" fill="#4a0200"/><path d="M70 -12 L62 -6 L62 12 L70 12Z" fill="#4a0200"/>'+
+'<path d="M-72 -18 Q0 -26 72 -18 L72 6 Q0 -2 -72 6Z" fill="url(#'+u+'rb)" stroke="#ffd23f" stroke-width="2"/>'+
+'<text x="0" y="-2" text-anchor="middle" font-family="'+F+'" font-weight="900" font-size="14.5" letter-spacing="1" fill="#fff">GARCÍA ZÚÑIGA</text></g>'+
+'<text x="100" y="192" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="9" letter-spacing="3.5" fill="#ffd23f">ESCUDERÍA</text>'+
 '</svg>';}
 function famNorm(s){s=String(s||'').toLowerCase();try{s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');}catch(e){}s=s.replace(/[^a-z0-9ñ ]/g,' ').replace(/\s+/g,' ').trim().replace(/^(la )?(familia|flia|fam)\.? /,'');return s.trim();}
 function famIdx(name){var L=window.__famList||[],k=famNorm(name);for(var i=0;i<L.length;i++){if(famNorm(L[i])===k)return i;}return L.length;}
@@ -2343,5 +2352,5 @@ function spModal(fam){var m=document.getElementById('spModal');if(!m){m=document
  try{[523,659,784,1047,1319].forEach(function(f,i){setTimeout(function(){playBeep(f,.12)},i*110)})}catch(e){}}
 (function(){try{if(gpEsSorpresa())spDecorar();}catch(e){}})();
 </script>
-<script>try{document.getElementById('logoCasa').innerHTML=famLogoCasa(108);}catch(e){}</script>
+<script>try{document.getElementById('logoCasa').innerHTML=famLogoCasa(150);}catch(e){}</script>
 </body></html>
