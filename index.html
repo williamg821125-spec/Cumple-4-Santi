@@ -717,6 +717,11 @@ body{padding-top:env(safe-area-inset-top,0px)}
 <div class="absolute inset-4 rounded-full animate-nitro-glow" style="background:radial-gradient(circle,rgba(255,106,0,.55),rgba(10,70,255,.25) 60%,transparent 72%)"></div>
 <img alt="Santiago, piloto oficial" class="relative z-10 w-full h-full object-contain drop-shadow-[0_8px_14px_rgba(0,0,0,.6)] foto-protegida" src="santi.webp" draggable="false" oncontextmenu="return false"/>
 <div class="foto-escudo" aria-hidden="true"></div>
+<!-- Escudería de la familia de Santi -->
+<div style="position:absolute;z-index:30;right:-66px;bottom:44px;display:flex;flex-direction:column;align-items:center;transform:rotate(8deg)" aria-label="Escudería García Zúñiga">
+<span id="logoCasa" style="display:inline-flex;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))"></span>
+<span class="font-racing" style="margin-top:-2px;font-size:8.5px;line-height:1.05;font-weight:700;letter-spacing:.06em;color:#fff;background:rgba(0,0,0,.7);border:1px solid #ffd100;border-radius:6px;padding:2px 5px;text-align:center;white-space:nowrap">ESCUDERÍA<br><span style="color:#ffd100">GARCÍA ZÚÑIGA</span></span>
+</div>
 
 <!-- Badge Piloto VIP con respiro -->
 <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 z-20 bg-gradient-to-r from-red-600 via-orange-500 to-yellow-400 text-neutral-950 font-racing font-black text-[11px] px-4 py-1.5 rounded-full uppercase border-2 border-white shadow-2xl whitespace-nowrap tracking-wider group-hover:scale-105 transition-transform" style="bottom:-6px">
@@ -1883,6 +1888,7 @@ let gpBibV=gpLd('gp_bib'),gpBest=+gpLd('gp_best')||0,gpBestDate=gpLd('gp_best_da
 function gpNro(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return String(10000+h%90000)}
 const sfx=f=>{try{f()}catch(e){}},$g=id=>document.getElementById(id);
 const gcv=$g('gpCanvas'),gx=gcv.getContext('2d'),GW=300,GH=420,GL=[70,150,230],GPY=GH-66;
+(function(){try{var d=Math.min(3,Math.max(1,window.devicePixelRatio||1));gcv.width=GW*d;gcv.height=GH*d;gx.setTransform(d,0,0,d,0,0);gx.imageSmoothingEnabled=true;gx.imageSmoothingQuality='high';}catch(e){}})();
 let G={st:'idle',lane:1,px:150,ob:[],pa:[],dist:0,coins:0,t:0,off:0,nitro:0,bt:0,spawn:0,v:0,last:0},gpRaf=0;
 const gpScore=()=>Math.floor(G.dist)+G.coins*50+(G.bonus|0);
 function gpBoxDraw(cx,y,s,X,tt){X=X||gx;const t=(tt==null?G.t:tt);s=s||1;const b=1+Math.sin(t/5)*.07;X.save();X.translate(cx,y+Math.sin(t/6)*3);X.scale(s*b,s*b);
@@ -1898,13 +1904,13 @@ const GP_SANTI=new Image();GP_SANTI.src='santi.webp';
 function gpEsBonus(){try{if(!GP.bonusDia)return false;var hoy=new Date(Date.now()-5*3600e3).toISOString().slice(0,10);return hoy===GP.bonusDia&&gpAbierto();}catch(e){return false;}}
 function gpSantiCoin(cx,y,X,tt){X=X||gx;const t=(tt==null?G.t:tt),R=25,pulse=1+Math.sin(t/7)*.05;
  X.save();X.translate(cx,y+Math.sin(t/8)*2);X.scale(pulse,pulse);
- const gl=X.createRadialGradient(0,0,R*.8,0,0,R*1.9);gl.addColorStop(0,'rgba(255,209,0,.55)');gl.addColorStop(1,'rgba(255,209,0,0)');X.fillStyle=gl;X.beginPath();X.arc(0,0,R*1.9,0,7);X.fill();
+ const gl=X.createRadialGradient(0,0,R*.9,0,0,R*1.45);gl.addColorStop(0,'rgba(255,209,0,.28)');gl.addColorStop(1,'rgba(255,209,0,0)');X.fillStyle=gl;X.beginPath();X.arc(0,0,R*1.45,0,7);X.fill();
  X.fillStyle='rgba(0,0,0,.4)';X.beginPath();X.arc(1.5,3,R+1,0,7);X.fill();
  X.fillStyle='#ffd100';X.beginPath();X.arc(0,0,R,0,7);X.fill();
  X.fillStyle='#0a46ff';X.beginPath();X.arc(0,0,R-3.2,0,7);X.fill();
  X.fillStyle='#fff';X.beginPath();X.arc(0,0,R-6.2,0,7);X.fill();
  const ri=R-7.6;X.save();X.beginPath();X.arc(0,0,ri,0,7);X.clip();X.fillStyle='#0a46ff';X.fillRect(-ri,-ri,2*ri,2*ri);if(GP_SANTI.complete&&GP_SANTI.naturalWidth)X.drawImage(GP_SANTI,-ri,-ri,2*ri,2*ri);
- const sh=((t*3.5)%120)-60;const sg=X.createLinearGradient(sh-8,-R,sh+8,R);sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(.5,'rgba(255,255,255,.5)');sg.addColorStop(1,'rgba(255,255,255,0)');X.fillStyle=sg;X.fillRect(-R,-R,2*R,2*R);X.restore();
+ const sh=((t*3.5)%120)-60;const sg=X.createLinearGradient(sh-8,-R,sh+8,R);sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(.5,'rgba(255,255,255,.22)');sg.addColorStop(1,'rgba(255,255,255,0)');X.fillStyle=sg;X.fillRect(-R,-R,2*R,2*R);X.restore();
  X.fillStyle='#e10600';X.beginPath();X.roundRect(-13,R-9,26,10,3);X.fill();X.lineWidth=1.4;X.strokeStyle='#fff';X.stroke();
  X.fillStyle='#fff';X.font='italic 900 7.2px "Chakra Petch",Arial,sans-serif';X.textAlign='center';X.textBaseline='middle';X.fillText('SANTI',0,R-3.8);X.textBaseline='alphabetic';
  X.restore();}
@@ -1999,6 +2005,8 @@ function gpOver(){
 var gpRankLoading=false;
 function reingresar(){var st=document.getElementById('reMsg');entrarConCodigo((document.getElementById('reNum')||{}).value,(document.getElementById('reFam')||{}).value,st).then(function(ok){if(ok&&typeof abrirSeccion==='function')setTimeout(function(){abrirSeccion('gameSection');},800);});}
 function renderRanking(data){var top=(data&&data.top)||[];try{var wb=document.getElementById('gpWinner');if(wb){if(!gpAbierto()&&top.length){wb.innerHTML='<div style="font-size:10px;letter-spacing:.2em;color:#fde68a" class="font-racing font-bold">🏆 FAMILIA GANADORA</div><div class="font-racing font-black" style="font-size:22px;color:#fff;margin-top:2px">'+famDisp(String(top[0].familia).replace(/[<>&"]/g,''))+'</div><div style="font-size:12px;color:#fde047">'+top[0].puntaje+' pts · ¡El premio se entrega en la fiesta!</div>';wb.style.display='block';}else{wb.style.display='none';}}}catch(e){}var med=['#ffd100','#c9d2e3','#e6873c'];var html;if(!top.length){html='<li class="text-[11px] text-gray-500">Aún no hay puntajes de familias. ¡Sé la primera!</li>';}else{html=top.map(function(f,i){return '<li class="flex items-center gap-2 bg-black/50 rounded-lg px-2.5 py-1.5"><span class="font-racing font-black text-sm w-5 text-center" style="color:'+(med[i]||'#8aa')+'">'+(i+1)+'</span><span class="flex-1 text-xs text-white truncate">'+famDisp(String(f.familia).replace(/[<>&"]/g,''))+'</span><span class="font-racing font-black text-sm text-orange-400">'+f.puntaje+'</span></li>';}).join('');}['gpLiveBoard','gpLiveBoard2'].forEach(function(idv){var el=document.getElementById(idv);if(el)el.innerHTML=html;});try{renderFamilias(data);}catch(e){}}
+function famLogoCasa(sz){sz=sz||30;var pts=[];for(var k=0;k<16;k++){var a=-Math.PI/2+k*Math.PI/8,rr=k%2?19.5:23;pts.push((24+Math.cos(a)*rr).toFixed(2)+' '+(24+Math.sin(a)*rr).toFixed(2));}
+return '<svg viewBox="0 0 48 48" width="'+sz+'" height="'+sz+'" aria-hidden="true" style="flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))"><defs><linearGradient id="flCasa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd100"/><stop offset=".55" stop-color="#ff6a00"/><stop offset="1" stop-color="#e10600"/></linearGradient></defs><path d="M'+pts.join(' L')+'Z" fill="url(#flCasa)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><g transform="translate(24 25) scale(.8) translate(-24 -24)"><path d="M24 15 C19 12 13 12 8 14 V35 C13 33 19 33 24 36Z" fill="#fff"/><path d="M24 15 C29 12 35 12 40 14 V35 C35 33 29 33 24 36Z" fill="#fff"/><path d="M24 15 V36" stroke="#b34700" stroke-width="1.6"/><path d="M11 31 C15 29 17 23 21 22 S27 26 30 21 S35 16 37 17" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round"/><path d="M11 31 C15 29 17 23 21 22 S27 26 30 21 S35 16 37 17" fill="none" stroke="#ffd100" stroke-width="1" stroke-dasharray="2 2" stroke-linecap="round"/></g></svg>';}
 function famNorm(s){s=String(s||'').toLowerCase();try{s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');}catch(e){}s=s.replace(/[^a-z0-9ñ ]/g,' ').replace(/\s+/g,' ').trim().replace(/^(la )?(familia|flia|fam)\.? /,'');return s.trim();}
 function famIdx(name){var L=window.__famList||[],k=famNorm(name);for(var i=0;i<L.length;i++){if(famNorm(L[i])===k)return i;}return L.length;}
 var __famLogoCache={};
@@ -2300,4 +2308,5 @@ function spModal(fam){var m=document.getElementById('spModal');if(!m){m=document
  try{[523,659,784,1047,1319].forEach(function(f,i){setTimeout(function(){playBeep(f,.12)},i*110)})}catch(e){}}
 (function(){try{if(gpEsSorpresa())spDecorar();}catch(e){}})();
 </script>
+<script>try{document.getElementById('logoCasa').innerHTML=famLogoCasa(64);}catch(e){}</script>
 </body></html>
