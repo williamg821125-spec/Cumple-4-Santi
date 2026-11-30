@@ -1864,7 +1864,7 @@ Ranking en vivo · <span class="text-green-400">TOP 5</span></h3>
       try{ var _dl=(gpLd('gp_passDownloaded')==='1'); var _gw=document.getElementById('gameStepWrap'), _ph=document.getElementById('passLockHint'); if(_gw)_gw.classList.toggle('hidden',!_dl); if(_ph)_ph.classList.toggle('hidden',_dl); }catch(e){}
       try{ gpPost('inscripcion',{familia:name,whatsapp:phone,cupos:count,asistencia:attendance,mensaje:msg,largada:(typeof gpBibV!=='undefined'?(gpBibV||''):'')}); }catch(e){}
       // Blindaje: deja guardada la familia en este dispositivo
-      try{ gpSv('gp_fam', name); if(gpBibV)gpSv('gp_bib', gpBibV); }catch(e){} try{miCodigoUI();}catch(e){}
+      try{ gpSv('gp_fam', name); if(gpBibV)gpSv('gp_bib', gpBibV); }catch(e){}
       try{ drawVipPass(); }catch(e){}
 
       const successText = document.getElementById('successText');
@@ -2115,11 +2115,7 @@ function gpBoardSave(fam,score){if(!fam)return;const b=gpBoardGet();const k=fam.
 function gpRenderBoard(){const el=$g('gpBoard');if(!el)return;const b=gpBoardGet();const rows=Object.values(b).sort((x,y)=>y.score-x.score).slice(0,5);const med=['#ffd100','#c9d2e3','#e6873c'];if(!rows.length){el.innerHTML='<li class="text-[11px] text-gray-500">Aún no hay puntajes. ¡Sé la primera familia!</li>';return}el.innerHTML=rows.map((f,i)=>'<li class="flex items-center gap-2 bg-black/50 rounded-lg px-2.5 py-1.5"><span class="font-racing font-black text-sm w-5 text-center" style="color:'+(med[i]||'#8aa')+'">'+(i+1)+'</span><span class="flex-1 text-xs text-white truncate">'+f.name.replace(/</g,'')+'</span><span class="font-racing font-black text-sm text-orange-400">'+f.score+'</span></li>').join('')}
 function gpNeedReg(){ if($g('gpMsg'))$g('gpMsg').innerHTML='<span class="text-yellow-300 font-racing font-black text-sm">REGISTRA A TU FAMILIA</span><br>Escribe el <b>nombre de tu familia</b> arriba para jugar y que tu puntaje llegue con tu nombre.'; const n=$g('guestName'); if(n){n.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{try{n.focus()}catch(e){}},400)} }
 function gpAbierto(){try{return Date.now()<new Date(GP.cierre).getTime();}catch(e){return true;}}
-function miCodigoUI(){var el=document.getElementById('miCodigo');if(!el)return;var fam=(gpLd('gp_fam')||'').trim(),cod=(gpLd('gp_bib')||'').replace(/\D/g,'');
- if(!fam||!cod){el.style.display='none';return;}
- el.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 6px -6px;padding:8px 12px 12px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,rgba(255,209,0,.16),rgba(255,106,0,.10));border:1px solid rgba(255,209,0,.45);border-bottom:none';
- el.innerHTML='<span style="font-size:11px;line-height:1.25;color:#e5e7eb">🔑 <b style="color:#fff">Código de '+String(famDisp(fam)).replace(/[<>&"]/g,'')+'</b><br><span style="color:#9ca3af">Úsalo para jugar desde otro celular · solo se ve aquí</span></span><span class="font-racing" style="flex:none;font-weight:900;font-size:20px;letter-spacing:.08em;color:#111;background:#ffd100;padding:3px 10px;border-radius:8px;box-shadow:0 3px 0 #8a5a00">#'+cod+'</span>';}
-function gpRefresh(){try{miCodigoUI();}catch(e){}
+function gpRefresh(){
  const cl=new Date(GP.cierre),open=Date.now()<cl.getTime();
  const reg=estaRegistrado();
  {const sb=$g('gpStartBtn'); if(sb&&typeof G!=='undefined'&&G.st!=='run'&&G.st!=='over'){sb.innerHTML='¡INICIAR CARRERA! <i class="fa-solid fa-car"></i>';}
@@ -2271,9 +2267,7 @@ function gpRefresh(){try{miCodigoUI();}catch(e){}
     }
     btn.addEventListener('click',toggle);
     sec.__open=function(){ if(body.style.display==='none') toggle(); };
-    if(id==='gameSection'){ var mc=document.createElement('div'); mc.id='miCodigo'; mc.style.display='none'; sec.appendChild(mc); }
     sec.appendChild(btn); sec.appendChild(body);
-    if(id==='gameSection'){ try{miCodigoUI();}catch(e){} }
   }
   window.abrirSeccion=function(id){ var s=document.getElementById(id); if(s&&s.__open)s.__open(); if(s) setTimeout(function(){ s.scrollIntoView({behavior:'smooth',block:'start'}); },70); };
   function go(){
@@ -2295,7 +2289,7 @@ function gpAsk(params){return new Promise(function(res){try{if(typeof GP==='unde
 function contarApellidos(n){var t=String(n||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z\u00f1 ]/g,' ').replace(/^\s*(la\s+)?(familia|flia|fam)\s+/,'').split(/\s+/).filter(Boolean);var con={de:1,del:1,la:1,las:1,los:1,y:1,e:1,van:1,von:1,da:1,di:1,dos:1};return t.filter(function(w){return w.length>1&&!con[w];}).length;}
 function famTitulo(s){var men={de:1,del:1,la:1,las:1,los:1,y:1,e:1,van:1,von:1,da:1,di:1,dos:1};return String(s||'').trim().replace(/\s+/g,' ').toLocaleLowerCase('es').split(' ').map(function(w,i){if(i>0&&men[w])return w;return w.split('-').map(function(p){return p?p.charAt(0).toLocaleUpperCase('es')+p.slice(1):p;}).join('-');}).join(' ');}
 function famDisp(f){f=famTitulo(f);return /^familia\b/i.test(f)?f:('Familia '+f);}
-function aplicarFamilia(fam,bib){var gn=document.getElementById('guestName');if(gn)gn.value=fam;gpBibV=String(bib||'');try{gpSv('gp_fam',fam);gpSv('gp_bib',gpBibV);setTimeout(function(){try{miCodigoUI()}catch(e){}},0);gpBest=+gpLd('gp_best_'+fam.toLowerCase())||0;}catch(e){}try{var pn=document.getElementById('vipPassName');if(pn)pn.value=fam;}catch(e){}try{gpRefresh();}catch(e){}try{drawVipPass();}catch(e){}}
+function aplicarFamilia(fam,bib){var gn=document.getElementById('guestName');if(gn)gn.value=fam;gpBibV=String(bib||'');try{gpSv('gp_fam',fam);gpSv('gp_bib',gpBibV);gpBest=+gpLd('gp_best_'+fam.toLowerCase())||0;}catch(e){}try{var pn=document.getElementById('vipPassName');if(pn)pn.value=fam;}catch(e){}try{gpRefresh();}catch(e){}try{drawVipPass();}catch(e){}}
 async function entrarConCodigo(raw,fam,msgEl){
   var d=String(raw||'').replace(/\D/g,''); fam=String(fam||'').trim();
   var say=function(t,col){if(msgEl){msgEl.innerHTML=t;msgEl.style.color=col||'#9ca3af';}};
