@@ -1984,7 +1984,7 @@ function gpStep(dt){
  G.off+=v*dt;G.dist+=v*dt*(G.bt>0?.1:.05);if(G.bt>0)G.bt-=dt;
  G.px+=(GL[G.lane]-G.px)*Math.min(1,.28*dt);
  G.spawn-=v*dt;
- if(G.spawn<=0){const r=Math.random();if(!G.sc5&&gpScore()>=150&&gpCajaPosible()&&Math.random()<GP_CAJA_PROB){G.sc5=1;G.ob.push({l:Math.random()*3|0,y:-60,k:5});}else if(G.sc4<2&&gpScore()>=300*(G.sc4+1)&&gpEsBonus()&&Math.random()<.10){G.sc4++;G.ob.push({l:Math.random()*3|0,y:-60,k:4});}else G.ob.push({l:Math.random()*3|0,y:-40,k:r<.3?3:r<.5?2:r<.75?1:0});G.spawn=Math.max(115,200-G.dist*.06)}
+ if(G.spawn<=0){const r=Math.random();if(!G.sc5&&G.cajaEn>0&&gpScore()>=G.cajaEn&&gpCajaPosible()){G.sc5=1;G.ob.push({l:Math.random()*3|0,y:-60,k:5});}else if(G.sc4<G.monAt.length&&gpScore()>=G.monAt[G.sc4]&&gpEsBonus()){G.sc4++;G.ob.push({l:Math.random()*3|0,y:-60,k:4});}else G.ob.push({l:Math.random()*3|0,y:-40,k:r<.3?3:r<.5?2:r<.75?1:0});G.spawn=Math.max(115,200-G.dist*.06)}
  for(const o of G.ob){o.y+=(o.k===2?v*.6:v)*dt;
   if(Math.abs(GL[o.l]-G.px)<26&&Math.abs(o.y-GPY)<(o.k===3?34:o.k===4?46:o.k===5?44:42)){
    if(o.k===5){o.d=1;G.caja=1;G.msg5=55;gpBurst(G.px,GPY-10,'#ffd100',14);gpBurst(G.px,GPY-10,'#ff6a00',10);gpBurst(G.px,GPY-10,'#38bdf8',8);sfx(()=>{[784,988,1319].forEach((f,i)=>setTimeout(()=>playBeep(f,.07),i*70))});try{gpCajaReclamar()}catch(e){}}
@@ -2002,7 +2002,7 @@ function gpStart(){
  if($g('gpTitle')){$g('gpTitle').textContent='PISTA DE SANTI';$g('gpTitle').className='font-racing text-2xl font-black text-yellow-400 uppercase italic mb-1'}
  sfx(initAudio);sfx(()=>playEngineRev(true));
  menuWasPlaying=(isMusicPlaying&&currentTrack==='menu');if(!isSoundMuted){startBackgroundMusic('race')}
- cancelAnimationFrame(gpRaf);G={st:'run',lane:1,px:150,ob:[],pa:[],dist:0,coins:0,bonus:0,sc4:0,sc5:0,caja:0,msg:0,msg5:0,t:0,off:0,nitro:0,bt:0,spawn:60,v:3.2,last:performance.now()};try{var _pc=gpColoresFamilia();if(_pc){G.cb=_pc[0];G.ca=_pc[1];}}catch(e){}
+ cancelAnimationFrame(gpRaf);G={st:'run',lane:1,px:150,ob:[],pa:[],dist:0,coins:0,bonus:0,sc4:0,sc5:0,caja:0,msg:0,msg5:0,t:0,off:0,nitro:0,bt:0,spawn:60,v:3.2,last:performance.now()};/* Sorteo POR CARRERA: la caja sale en ~1 de cada 15 carreras y en un punto al azar (250-700 pts) */G.cajaEn=(Math.random()<GP_CAJA_PROB)?(250+Math.floor(Math.random()*450)):-1;/* Monedas de Santi (viernes): ~30% de las carreras traen 1; ~8% traen 2 */G.monAt=[];var _rm=Math.random();if(_rm<.30){var _a=300+Math.floor(Math.random()*400);G.monAt.push(_a);if(_rm<.08)G.monAt.push(_a+400+Math.floor(Math.random()*400));}try{var _pc=gpColoresFamilia();if(_pc){G.cb=_pc[0];G.ca=_pc[1];}}catch(e){}
  document.body.classList.add('gp-playing');$g('gpOverlay').classList.add('hidden');gpRaf=requestAnimationFrame(gpLoop);
  try{var _c=$g('gpControls'),_r=_c.getBoundingClientRect();if(_r.bottom>window.innerHeight-8||_r.top<0)_c.scrollIntoView({behavior:'smooth',block:'end'});}catch(e){}
 }
@@ -2378,7 +2378,7 @@ document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName=
 
 <script>
 /* ===== DÍA SORPRESA ===== */
-var GP_CAJA_PROB=0.04, GP_SP={quedan:null,gan:{}};
+var GP_CAJA_PROB=0.07, GP_SP={quedan:null,gan:{}};
 function gpHoyBog(){return new Date(Date.now()-5*3600e3).toISOString().slice(0,10);}
 function gpEsSorpresa(){try{return !!GP.sorpresaDia&&gpHoyBog()===GP.sorpresaDia&&gpAbierto();}catch(e){return false;}}
 function gpCajaPosible(){try{if(!gpEsSorpresa())return false;var fam=(gpLd('gp_fam')||'').trim();if(!fam||!gpBibV)return false;if(gpLd('gp_sorpresa_'+famNorm(fam))==='1')return false;if(GP_SP.gan[famNorm(fam)])return false;if(GP_SP.quedan===null||GP_SP.quedan<=0)return false;return true;}catch(e){return false;}}
