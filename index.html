@@ -2503,7 +2503,7 @@ function sepCargar(cod,fam){
  sepMostrar('<div class="spad c"><div class="sspin"></div><p>Buscando su escudería…</p></div>');
  gpAsk({accion:'tarjeta',cod:cod}).then(function(d){
   if(d&&d.bloqueado){sepTocar(fam);return;}
-  if(d&&d.maestro&&d.todas&&d.todas.length){window.__sepAll=d.todas;var _k=0;if(fam){for(var _j=0;_j<d.todas.length;_j++)if(famNorm(d.todas[_j].familia)===famNorm(fam)){_k=_j;break;}}sepVer(d.todas[_k],_k);return;}
+  if(d&&d.maestro&&d.todas&&d.todas.length){window.__sepAll=d.todas;var _k=0,_q=String(window.__sepQR||'');for(var _j=0;_j<d.todas.length;_j++){if(fam&&famNorm(d.todas[_j].familia)===famNorm(fam)){_k=_j;break;}if(!fam&&_q&&String(d.todas[_j].cod||'')===_q){_k=_j;break;}}sepVer(d.todas[_k],_k);return;}
   if(!d){sepPedirCodigo(fam,'No pudimos conectarnos. Revisa tu internet e intenta de nuevo.');return;}
   if(!d.ok||!d.a||d.idx<0){sepPedirCodigo(fam,d&&d.ocupado?'Hay muchas personas abriendo su sorpresa. Intenta en un minuto.':'Ese código no corresponde a ninguna escudería.');return;}
   if(fam&&famNorm(d.familia)!==famNorm(fam)){sepPedirCodigo(fam,'Ese código es de otra familia.');return;}
@@ -2566,7 +2566,7 @@ function sepPDF(d,btn){sepEstado(btn,'Preparando el PDF para imprimir…');
 document.addEventListener('click',function(e){var li=e.target.closest&&e.target.closest('#famList li.slot');if(!li||li.classList.contains('casa'))return;var f=li.getAttribute('data-fam');if(f)sepTocar(f);});
 
 /* QR del pase: #t=CÓDIGO */
-(function(){try{var c=window.__sepT;if(!c)return;window.__sepT='';try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+(function(){try{var c=window.__sepT;if(!c)return;window.__sepT='';window.__sepQR=c;try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
  var go=function(){setTimeout(function(){sepCargar(c,null);},400);};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();}catch(e){}})();
 
