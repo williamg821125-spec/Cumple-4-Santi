@@ -408,7 +408,7 @@ body{padding-top:env(safe-area-inset-top,0px)}
   .foto-protegida{-webkit-touch-callout:none!important;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
   .foto-escudo{position:absolute;inset:0;z-index:20;background:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
   
-/* ===== Separadores ===== */
+/* ===== Sorpresas ===== */
 .sepx *{box-sizing:border-box;margin:0}.sepx .bm{position:relative;width:50mm;height:180mm;border-radius:4mm;overflow:hidden;--gold:linear-gradient(100deg,#8a6a1f 0%,#f7e08a 22%,#c9a227 42%,#fff3c4 55%,#b8901e 75%,#f2d77a 100%)}.sepx .foil{position:absolute;left:0;top:0;width:50mm;height:180mm;z-index:6;pointer-events:none}.sepx .grom{position:absolute;left:50%;top:6mm;width:5.2mm;height:5.2mm;margin-left:-2.6mm;border-radius:50%;background:radial-gradient(circle,#0000 0 1.55mm,#b9bec7 1.6mm,#fff 1.9mm,#7e8590 2.3mm,#cfd4db 2.6mm);z-index:7}.sepx .grom:after{content:'';position:absolute;inset:1.1mm;border-radius:50%;background:var(--hole,#e9e6df);box-shadow:inset 0 .4mm .7mm rgba(0,0,0,.6)}.sepx 
 .fr{background:#07080c}.sepx .fr .carbon{position:absolute;inset:0;background:
  repeating-linear-gradient(45deg,rgba(255,255,255,.028) 0 .8mm,transparent .8mm 1.6mm),
@@ -432,7 +432,7 @@ body{padding-top:env(safe-area-inset-top,0px)}
 #sepModal .sbtn3{color:#fde68a;background:transparent;border:1px solid rgba(250,204,21,.45)}
 #sepModal button:disabled{opacity:.55}
 #sepModal input{display:block;width:100%;margin:0 0 12px;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:#0b0e15;color:#fff;font-family:'Chakra Petch',sans-serif;font-size:22px;letter-spacing:.2em;text-align:center}
-#sepModal .serr{margin-top:12px;color:#fca5a5;font-size:13.5px}
+#sepModal .svolver{display:block;width:100%;margin-top:14px;padding:10px;border:0;background:none;color:#94a3b8;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.04em;cursor:pointer}#sepModal .serr{margin-top:12px;color:#fca5a5;font-size:13.5px}
 #sepModal .sspin{width:42px;height:42px;margin:6px auto 14px;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:#facc15;animation:sepSp 1s linear infinite}@keyframes sepSp{to{transform:rotate(360deg)}}
 #sepModal .sav{width:118px;height:118px;margin:2px auto 8px;border-radius:50%;padding:4px;background:conic-gradient(#ffd100,#ff6a00,#0a46ff,#ffd100);animation:sepPop .6s cubic-bezier(.2,.9,.3,1.4);display:flex;align-items:center;justify-content:center;font-size:52px}
 #sepModal .sav img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #0b0d12;-webkit-user-drag:none;pointer-events:none}
@@ -1017,7 +1017,7 @@ Ranking en vivo · <span class="text-green-400">TOP 5</span></h3>
 <p class="text-[11px] text-gray-400 mb-3">Ya confirmaron que vienen a la fiesta de Santi 🎉</p>
 <div class="grid-wrap">
 <div class="startline"></div><div class="grid-title">LÍNEA DE SALIDA · GRAN PRIX DE SANTI</div>
-<div id="sepHint">🎁 ¡Toca el logo de tu escudería y descubre tu separador!</div><ul id="famList"><li class="text-[11px] text-gray-500">Cargando familias…</li></ul>
+<div id="sepHint">🎁 ¡Toca el logo de tu escudería y descubre tu sorpresa!</div><ul id="famList"><li class="text-[11px] text-gray-500">Cargando familias…</li></ul>
 </div>
 <p class="text-[10px] text-gray-400 mt-3 leading-snug flex items-center gap-1.5 flex-wrap">Si te inscribiste y no apareces, escríbenos:
 <a href="https://wa.me/573182840198?text=Pao%2C%20no%20aparecemos%20inscritos%20para%20la%20fiesta%20de%20Santi%20y%20ya%20nos%20registramos" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" class="inline-flex items-center gap-1 rounded-full font-bold" style="background:#25D366;color:#fff;padding:3px 9px;font-size:11px"><i class="fa-brands fa-whatsapp" style="font-size:14px"></i> 318 284 0198</a></p>
@@ -2445,7 +2445,7 @@ function spModal(fam){var m=document.getElementById('spModal');if(!m){m=document
 </script>
 <script>try{document.getElementById('logoCasa').innerHTML=famLogoCasa(150);}catch(e){}</script>
 <script>
-/* ===== Separadores de libro: se revelan el domingo 6 dic 2026, 5:30 PM (Bogotá) ===== */
+/* ===== Sorpresas de escudería ===== */
 var SEP_REVELA=Date.parse('2026-12-06T17:30:00-05:00');
 function sepAbierto(){return Date.now()>=SEP_REVELA;}
 function sepEsc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -2459,7 +2459,7 @@ function sepFront(d){var i=d.idx,p=famPalX(i),a=d.a,num=('0'+(i+1)).slice(-2),su
  '<div class=at><div class=lab>SU ATRIBUTO</div><div class=gold>'+sepEsc(a[1])+'</div><div class=orn><i></i><b></b><i></i></div><div class=verse>«'+sepEsc(sepCap(a[5]))+'»</div><div class=ref>'+sepEsc(String(a[4]).toUpperCase())+'</div></div>'+
  '<div class=chk style="bottom:11.5mm;opacity:.22"></div><div class=foot>GRAN PRIX DE SANTI · #4</div>'+SEP_GOLD+'</div>';}
 function sepBack(d){var i=d.idx,p=famPalX(i),a=d.a,fam=famDisp(String(d.familia)),nota=String(d.nota||'').trim();
- if(nota.length>130)nota=nota.slice(0,127).replace(/\s+\S*$/,'')+'…';
+ if(nota.length>92)nota=nota.slice(0,90).replace(/\s+\S*$/,'').replace(/[,;:]$/,'')+'…';
  return '<div class="bm bk" style="--c1:'+p[0]+';--c2:'+p[1]+'"><div class=paper></div>'+SEP_NOISE+'<div class=head></div><div class=grom></div><div class=hname>'+sepEsc(fam)+'</div>'+
  '<div class=route>'+
  '<div class=st><span class=mk>1</span><div class=tt>EN LA PISTA</div><p>'+sepEsc(a[2])+'</p></div>'+
@@ -2471,19 +2471,20 @@ function sepBack(d){var i=d.idx,p=famPalX(i),a=d.a,fam=famDisp(String(d.familia)
 /* ---------- ventana ---------- */
 function sepModal(){var m=document.getElementById('sepModal');if(m)return m;m=document.createElement('div');m.id='sepModal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');document.body.appendChild(m);
  m.addEventListener('click',function(e){if(e.target===m||e.target.closest('[data-x]'))sepCerrar();});return m;}
-function sepCerrar(){var m=document.getElementById('sepModal');if(m){m.classList.remove('open');m.innerHTML='';}document.documentElement.style.overflow='';}
-function sepMostrar(html){var m=sepModal();m.innerHTML='<div class="sbox">'+html+'<button class="sx" data-x aria-label="Cerrar">✕</button></div>';m.classList.add('open');document.documentElement.style.overflow='hidden';return m;}
+function sepCerrar(pop){var m=document.getElementById('sepModal'),ab=m&&m.classList.contains('open');if(m){m.classList.remove('open');m.innerHTML='';}document.documentElement.style.overflow='';if(ab&&!pop){try{if(history.state&&history.state.sep)history.back();}catch(e){}}}
+window.addEventListener('popstate',function(){var m=document.getElementById('sepModal');if(m&&m.classList.contains('open'))sepCerrar(true);});
+function sepMostrar(html){var m=sepModal();if(!m.classList.contains('open')){try{history.pushState({sep:1},'');}catch(e){}}m.innerHTML='<div class="sbox">'+html+'<button class="sx" data-x aria-label="Cerrar">✕</button></div>';m.classList.add('open');document.documentElement.style.overflow='hidden';return m;}
 function sepAvatar(){if(window.__CERRADA)return '<div class="sav">🏎️</div>';return '<div class="sav"><img src="santi.webp" alt="" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{textContent:\'🏎️\'}))"></div>';}
 
 /* toque en el logo de la parrilla */
 function sepTocar(fam){
- if(!sepAbierto()){sepMostrar('<div class="spad c"><div class="slock">🔒</div><div class="sk">SEPARADOR DE ESCUDERÍA</div><h3>Se revela en la fiesta</h3><p>El <b>domingo 6 de diciembre a las 5:30 PM</b> cada familia podrá tocar el logo de su escudería y descubrir su separador.</p><button class="sbtn" data-x>¡Ahí estaremos! 🏁</button><button class="sbtn2" style="margin-top:9px" id="sepTengo">Tengo un código</button></div>');document.getElementById('sepTengo').onclick=function(){sepPedirCodigo(fam);};return;}
+ if(!sepAbierto()){sepMostrar('<div class="spad c"><div class="slock">🔒</div><div class="sk">SORPRESA DE ESCUDERÍA</div><h3>Se revela en la fiesta</h3><p>El <b>domingo 6 de diciembre a las 5:30 PM</b> cada familia podrá tocar el logo de su escudería y descubrir su sorpresa.</p><button class="sbtn" data-x>¡Ahí estaremos! 🏁</button><button class="sbtn2" style="margin-top:9px" id="sepTengo">Tengo un código</button><button class="svolver" data-x>← Volver a la invitación</button></div>');document.getElementById('sepTengo').onclick=function(){sepPedirCodigo(fam);};return;}
  var mia=(gpLd('gp_fam')||''),cod=(gpLd('gp_bib')||'');
  if(mia&&cod&&famNorm(mia)===famNorm(fam)){sepCargar(cod,fam);return;}
  sepPedirCodigo(fam);}
 function sepPedirCodigo(fam,err){
- var t=fam?'Este separador es de la <b>'+sepEsc(famDisp(fam))+'</b>. Si eres de esta familia, escribe su código de escudería (el N° de largada) o el celular con el que se registraron.':'Escribe el código de tu escudería (el N° de largada) o el celular con el que se registraron.';
- var m=sepMostrar('<div class="spad c"><div class="slock">🎁</div><div class="sk">SEPARADOR DE ESCUDERÍA</div><h3>Ingresa tu código</h3><p>'+t+'</p><form id="sepF"><input id="sepC" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="Ej: 12345" aria-label="Código"><button class="sbtn" type="submit">Abrir mi separador 🏁</button></form>'+(err?'<div class="serr">'+sepEsc(err)+'</div>':'')+'</div>');
+ var t=fam?'Esta sorpresa es de la <b>'+sepEsc(famDisp(fam))+'</b>. Si eres de esta familia, escribe su código de escudería (el N° de largada) o el celular con el que se registraron.':'Escribe el código de tu escudería (el N° de largada) o el celular con el que se registraron.';
+ var m=sepMostrar('<div class="spad c"><div class="slock">🎁</div><div class="sk">SORPRESA DE ESCUDERÍA</div><h3>Ingresa tu código</h3><p>'+t+'</p><form id="sepF"><input id="sepC" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="Ej: 12345" aria-label="Código"><button class="sbtn" type="submit">Abrir mi sorpresa 🏁</button></form>'+(err?'<div class="serr">'+sepEsc(err)+'</div>':'')+'<button class="svolver" data-x>← Volver a la invitación</button></div>');
  var f=m.querySelector('#sepF');f.addEventListener('submit',function(e){e.preventDefault();var v=m.querySelector('#sepC').value.replace(/[^0-9A-Za-z]/g,'');if(v.length<4){sepPedirCodigo(fam,'Revisa el código.');return;}sepCargar(v,fam);});
  setTimeout(function(){try{m.querySelector('#sepC').focus();}catch(e){}},150);}
 function sepCargar(cod,fam){
@@ -2492,7 +2493,7 @@ function sepCargar(cod,fam){
   if(d&&d.bloqueado){sepTocar(fam);return;}
   if(d&&d.maestro&&d.todas&&d.todas.length){window.__sepAll=d.todas;var _k=0;if(fam){for(var _j=0;_j<d.todas.length;_j++)if(famNorm(d.todas[_j].familia)===famNorm(fam)){_k=_j;break;}}sepVer(d.todas[_k],_k);return;}
   if(!d){sepPedirCodigo(fam,'No pudimos conectarnos. Revisa tu internet e intenta de nuevo.');return;}
-  if(!d.ok||!d.a||d.idx<0){sepPedirCodigo(fam,d&&d.ocupado?'Hay muchas personas abriendo su separador. Intenta en un minuto.':'Ese código no corresponde a ninguna escudería.');return;}
+  if(!d.ok||!d.a||d.idx<0){sepPedirCodigo(fam,d&&d.ocupado?'Hay muchas personas abriendo su sorpresa. Intenta en un minuto.':'Ese código no corresponde a ninguna escudería.');return;}
   if(fam&&famNorm(d.familia)!==famNorm(fam)){sepPedirCodigo(fam,'Ese código es de otra familia.');return;}
   window.__sepD=d;sepGracias(d);
  }).catch(function(){sepPedirCodigo(fam,'No pudimos conectarnos. Revisa tu internet e intenta de nuevo.');});}
@@ -2503,19 +2504,20 @@ function sepVer(d,k){
  var A=window.__sepAll,nav=(A&&k!=null)?'<div class="snav"><button class="sbtn2" id="sepPrev">‹</button><span>'+(k+1)+' / '+A.length+'<br><b>'+sepEsc(famDisp(d.familia))+'</b></span><button class="sbtn2" id="sepNext">›</button></div>':'';
  var m=sepMostrar('<div class="sview"><div class="sk">'+(nav?'MODO MAESTRO · REVISIÓN':'SEPARADOR DE ESCUDERÍA')+'</div>'+nav+'<div class="sstage"><div class="sscale"><div class="sflip" id="sepFl"><div class="sface sepx">'+sepFront(d)+'</div><div class="sface sback sepx">'+sepBack(d)+'</div></div></div></div>'+
   '<div class="sbtns"><button class="sbtn2" id="sepGiro">↻ Voltear</button><button class="sbtn" id="sepPng">📱 Guardar en mi celular</button><button class="sbtn3" id="sepPdf">🖨️ Descargar para imprimir (carta)</button></div><div class="smsg" id="sepMsg"></div></div>');
- var fl=m.querySelector('#sepFl');function fit(){var st=m.querySelector('.sstage');if(!st)return;var sc=m.querySelector('.sscale'),bw=sc.offsetWidth||189,bh=sc.offsetHeight||680,s=Math.min((window.innerHeight-250)/bh,(window.innerWidth-60)/bw,1.4);sc.style.transform='scale('+s+')';st.style.height=(bh*s)+'px';st.style.width=(bw*s)+'px';}
+ sepAjustar(m);var fl=m.querySelector('#sepFl');function fit(){var st=m.querySelector('.sstage');if(!st)return;var sc=m.querySelector('.sscale'),bw=sc.offsetWidth||189,bh=sc.offsetHeight||680,s=Math.min((window.innerHeight-250)/bh,(window.innerWidth-60)/bw,1.4);sc.style.transform='scale('+s+')';st.style.height=(bh*s)+'px';st.style.width=(bw*s)+'px';}
  fit();window.addEventListener('resize',fit);
  m.querySelector('#sepGiro').onclick=function(){fl.classList.toggle('vuelta');};fl.onclick=function(){fl.classList.toggle('vuelta');};
  m.querySelector('#sepPng').onclick=function(){sepPNG(d,this);};m.querySelector('#sepPdf').onclick=function(){sepPDF(d,this);};
  if(nav){m.querySelector('#sepPrev').onclick=function(){sepVer(A[(k-1+A.length)%A.length],(k-1+A.length)%A.length);};m.querySelector('#sepNext').onclick=function(){sepVer(A[(k+1)%A.length],(k+1)%A.length);};}}
 
 /* ---------- descargas ---------- */
+function sepAjustar(root){try{(root||document).querySelectorAll('.bm.bk').forEach(function(bk){var r=bk.querySelector('.route'),f=bk.querySelector('.fin');if(!r||!f)return;var z=1;r.style.zoom='';for(var n=0;n<8&&r.getBoundingClientRect().bottom>f.getBoundingClientRect().top-6;n++){z-=.04;r.style.zoom=z;}});}catch(e){}}
 function sepLib(src,glob){return new Promise(function(ok,ko){if(window[glob])return ok(window[glob]);var s=document.createElement('script');s.src=src;s.onload=function(){ok(window[glob]);};s.onerror=ko;document.head.appendChild(s);});}
 var SEP_FONTS=[['SepCP','cp700',700,'normal'],['SepCP','cp700i',700,'italic'],['SepTW','tw900',900,'normal'],['SepTW','tw600',600,'normal'],['SepOU','ou400',400,'normal'],['SepOU','ou600',600,'normal'],['SepCG','cg600i',600,'italic'],['SepHW','hw700',700,'normal'],['SepHW','hw500',500,'normal']];
 var __sepFontCSS=null;
 function sepFontCSS(){if(__sepFontCSS)return Promise.resolve(__sepFontCSS);return Promise.all(SEP_FONTS.map(function(f){return fetch('fonts/'+f[1]+'.woff2').then(function(r){return r.blob();}).then(function(b){return new Promise(function(ok){var fr=new FileReader();fr.onload=function(){ok('@font-face{font-family:'+f[0]+';font-weight:'+f[2]+';font-style:'+f[3]+';src:url('+fr.result+') format("woff2")}');};fr.readAsDataURL(b);});});})).then(function(a){__sepFontCSS=a.join('\n');return __sepFontCSS;});}
 function sepSnap(d){
- var host=document.createElement('div');host.className='sepx';host.style.cssText='position:fixed;left:-10000px;top:0;display:flex;gap:0;background:transparent';host.innerHTML='<div class=sfr>'+sepFront(d)+'</div><div class=sbk>'+sepBack(d)+'</div>';document.body.appendChild(host);
+ var host=document.createElement('div');host.className='sepx';host.style.cssText='position:fixed;left:-10000px;top:0;display:flex;gap:0;background:transparent';host.innerHTML='<div class=sfr>'+sepFront(d)+'</div><div class=sbk>'+sepBack(d)+'</div>';document.body.appendChild(host);sepAjustar(host);
  var fin=function(){try{host.remove();}catch(e){}};
  return Promise.all([sepLib('lib/html-to-image.min.js','htmlToImage'),sepFontCSS(),document.fonts?document.fonts.ready:0]).then(function(r){var H=r[0],css=r[1],o={pixelRatio:3.4,fontEmbedCSS:css,cacheBust:false};
   var a=host.querySelector('.sfr .bm'),b=host.querySelector('.sbk .bm');
@@ -2551,7 +2553,7 @@ function sepPDF(d,btn){sepEstado(btn,'Preparando el PDF para imprimir…');
 /* toques en la parrilla */
 document.addEventListener('click',function(e){var li=e.target.closest&&e.target.closest('#famList li.slot');if(!li||li.classList.contains('casa'))return;var f=li.getAttribute('data-fam');if(f)sepTocar(f);});
 
-/* QR del pase: #t=CÓDIGO abre directo el separador (el código no viaja a internet y se borra de la barra) */
+/* QR del pase: #t=CÓDIGO */
 (function(){try{var c=window.__sepT;if(!c)return;window.__sepT='';try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
  var go=function(){setTimeout(function(){sepCargar(c,null);},400);};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();}catch(e){}})();
