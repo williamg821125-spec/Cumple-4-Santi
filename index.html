@@ -1954,7 +1954,7 @@ function gpBoxDraw(cx,y,s,X,tt){X=X||gx;const t=(tt==null?G.t:tt);s=s||1;const b
  X.font='900 30px "Chakra Petch",Impact,sans-serif';X.textAlign='center';X.textBaseline='middle';X.lineWidth=5;X.strokeStyle='#8a2b00';X.strokeText('?',0,-3);X.fillStyle='#fff';X.fillText('?',0,-3);X.textBaseline='alphabetic';
  X.restore();}
 const GP_SANTI=new Image();GP_SANTI.src='santi.webp';
-function gpEsBonus(){try{if(!GP.bonusDia)return false;var hoy=new Date(Date.now()-5*3600e3).toISOString().slice(0,10);return hoy===GP.bonusDia&&gpAbierto();}catch(e){return false;}}
+function gpEsBonus(){try{if(!GP.bonusDia)return false;var b=new Date(Date.now()-5*3600e3),hoy=b.toISOString().slice(0,10);/* Monedas de Santi: viernes desde las 6:00 AM (hora Colombia) hasta el cierre */return hoy===GP.bonusDia&&b.getUTCHours()>=(GP.bonusDesde||6)&&gpAbierto();}catch(e){return false;}}
 function gpSantiCoin(cx,y,X,tt){X=X||gx;const t=(tt==null?G.t:tt),R=25,pulse=1+Math.sin(t/7)*.05;
  X.save();X.translate(cx,y+Math.sin(t/8)*2);X.scale(pulse,pulse);
  const gl=X.createRadialGradient(0,0,R*.9,0,0,R*1.45);gl.addColorStop(0,'rgba(255,209,0,.28)');gl.addColorStop(1,'rgba(255,209,0,0)');X.fillStyle=gl;X.beginPath();X.arc(0,0,R*1.45,0,7);X.fill();
