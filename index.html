@@ -1018,7 +1018,7 @@ Ranking en vivo · <span class="text-green-400">TOP 5</span></h3>
 <p class="text-[11px] text-gray-400 mb-3">Ya confirmaron que vienen a la fiesta de Santi 🎉</p>
 <div class="grid-wrap">
 <div class="startline"></div><div class="grid-title">LÍNEA DE SALIDA · GRAN PRIX DE SANTI</div>
-<div id="sepHint">🎁 ¡Toca el logo de tu escudería y descubre tu sorpresa!</div><ul id="famList"><li class="text-[11px] text-gray-500">Cargando familias…</li></ul>
+<div id="sepHint">🏁 ¡Gracias por correr con Santi! Toca el logo de tu escudería: tiene un mensaje para ustedes.</div><ul id="famList"><li class="text-[11px] text-gray-500">Cargando familias…</li></ul>
 </div>
 <p class="text-[10px] text-gray-400 mt-3 leading-snug flex items-center gap-1.5 flex-wrap">Si te inscribiste y no apareces, escríbenos:
 <a href="https://wa.me/573182840198?text=Pao%2C%20no%20aparecemos%20inscritos%20para%20la%20fiesta%20de%20Santi%20y%20ya%20nos%20registramos" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" class="inline-flex items-center gap-1 rounded-full font-bold" style="background:#25D366;color:#fff;padding:3px 9px;font-size:11px"><i class="fa-brands fa-whatsapp" style="font-size:14px"></i> 318 284 0198</a></p>
@@ -2490,13 +2490,13 @@ function sepAvatar(){if(window.__CERRADA)return '<div class="sav">🏎️</div>'
 
 /* toque en el logo de la parrilla */
 function sepTocar(fam){
- if(!sepAbierto()){sepMostrar('<div class="spad c"><div class="slock">🔒</div><div class="sk">SORPRESA DE ESCUDERÍA</div><h3>Se revela en la fiesta</h3><p>El <b>domingo 6 de diciembre a las 5:30 PM</b> cada familia podrá tocar el logo de su escudería y descubrir su sorpresa.</p><button class="sbtn" data-x>¡Ahí estaremos! 🏁</button><button class="sbtn2" style="margin-top:9px" id="sepTengo">Tengo un código</button><button class="svolver" data-x>← Volver a la invitación</button></div>');document.getElementById('sepTengo').onclick=function(){sepPedirCodigo(fam);};return;}
+ if(!sepAbierto()){sepMostrar('<div class="spad c"><div class="slock">🏁</div><div class="sk">GRACIAS POR CORRER CONMIGO</div><h3>Nos vemos en la meta</h3><p>Al cierre del Gran Prix, el <b>domingo 6 de diciembre a las 5:30 PM</b>, Santi tendrá aquí un mensaje de agradecimiento para cada familia.</p><button class="sbtn" data-x>¡Ahí estaremos! 🏁</button><button class="sbtn2" style="margin-top:9px" id="sepTengo">Tengo un código</button><button class="svolver" data-x>← Volver a la invitación</button></div>');document.getElementById('sepTengo').onclick=function(){sepPedirCodigo(fam);};return;}
  var mia=(gpLd('gp_fam')||''),cod=(gpLd('gp_bib')||'');
  if(mia&&cod&&famNorm(mia)===famNorm(fam)){sepCargar(cod,fam);return;}
  sepPedirCodigo(fam);}
 function sepPedirCodigo(fam,err){
- var t=fam?'Esta sorpresa es de la <b>'+sepEsc(famDisp(fam))+'</b>. Si eres de esta familia, escribe su código de escudería (el N° de largada) o el celular con el que se registraron.':'Escribe el código de tu escudería (el N° de largada) o el celular con el que se registraron.';
- var m=sepMostrar('<div class="spad c"><div class="slock">🎁</div><div class="sk">SORPRESA DE ESCUDERÍA</div><h3>Ingresa tu código</h3><p>'+t+'</p><form id="sepF"><input id="sepC" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="Ej: 12345" aria-label="Código"><button class="sbtn" type="submit">Abrir mi sorpresa 🏁</button></form>'+(err?'<div class="serr">'+sepEsc(err)+'</div>':'')+'<button class="svolver" data-x>← Volver a la invitación</button></div>');
+ var t=fam?'Este mensaje es para la <b>'+sepEsc(famDisp(fam))+'</b>. Si eres de esta familia, escribe su código de escudería (el N° de largada) o el celular con el que se registraron.':'Escribe el código de tu escudería (el N° de largada) o el celular con el que se registraron.';
+ var m=sepMostrar('<div class="spad c"><div class="slock">🏁</div><div class="sk">UN GRACIAS DE SANTI</div><h3>Ingresa tu código</h3><p>'+t+'</p><form id="sepF"><input id="sepC" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="Ej: 12345" aria-label="Código"><button class="sbtn" type="submit">Ver el mensaje de Santi 🏁</button></form>'+(err?'<div class="serr">'+sepEsc(err)+'</div>':'')+'<button class="svolver" data-x>← Volver a la invitación</button></div>');
  var f=m.querySelector('#sepF');f.addEventListener('submit',function(e){e.preventDefault();var v=m.querySelector('#sepC').value.replace(/[^0-9A-Za-z]/g,'');if(v.length<4){sepPedirCodigo(fam,'Revisa el código.');return;}sepCargar(v,fam);});
  setTimeout(function(){try{m.querySelector('#sepC').focus();}catch(e){}},150);}
 function sepCargar(cod,fam){
@@ -2505,7 +2505,7 @@ function sepCargar(cod,fam){
   if(d&&d.bloqueado){sepTocar(fam);return;}
   if(d&&d.maestro&&d.todas&&d.todas.length){window.__sepAll=d.todas;var _k=0,_q=String(window.__sepQR||'');for(var _j=0;_j<d.todas.length;_j++){if(fam&&famNorm(d.todas[_j].familia)===famNorm(fam)){_k=_j;break;}if(!fam&&_q&&String(d.todas[_j].cod||'')===_q){_k=_j;break;}}sepVer(d.todas[_k],_k);return;}
   if(!d){sepPedirCodigo(fam,'No pudimos conectarnos. Revisa tu internet e intenta de nuevo.');return;}
-  if(!d.ok||!d.a||d.idx<0){sepPedirCodigo(fam,d&&d.ocupado?'Hay muchas personas abriendo su sorpresa. Intenta en un minuto.':'Ese código no corresponde a ninguna escudería.');return;}
+  if(!d.ok||!d.a||d.idx<0){sepPedirCodigo(fam,d&&d.ocupado?'Hay muchas familias abriendo su mensaje. Intenta en un minuto.':'Ese código no corresponde a ninguna escudería.');return;}
   if(fam&&famNorm(d.familia)!==famNorm(fam)){sepPedirCodigo(fam,'Ese código es de otra familia.');return;}
   window.__sepD=d;sepGracias(d);
  }).catch(function(){sepPedirCodigo(fam,'No pudimos conectarnos. Revisa tu internet e intenta de nuevo.');});}
