@@ -2553,7 +2553,7 @@ document.addEventListener('click',function(e){var li=e.target.closest&&e.target.
 
 /* QR del pase: #t=CÓDIGO abre directo el separador (el código no viaja a internet y se borra de la barra) */
 (function(){try{var c=window.__sepT;if(!c)return;window.__sepT='';try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
- var go=function(){setTimeout(function(){if(sepAbierto()||c.toUpperCase()==='00A00')sepCargar(c,null);else sepTocar(null);},400);};
+ var go=function(){setTimeout(function(){sepCargar(c,null);},400);};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();}catch(e){}})();
 
 </script>
