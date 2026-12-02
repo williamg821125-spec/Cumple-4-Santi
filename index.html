@@ -454,6 +454,7 @@ body{padding-top:env(safe-area-inset-top,0px)}
 #sepModal .snav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 2px}#sepModal .snav .sbtn2{width:46px;padding:10px 0;font-size:20px}#sepModal .snav span{font-size:11px;color:#94a3b8;line-height:1.3}#sepModal .snav b{color:#fff;font-family:'Chakra Petch',sans-serif;font-size:13px}
 
 </style>
+<script src="lib/qrcode.min.js"></script>
 </head>
 <body class="carbon-fiber-bg text-white relative min-h-screen selection:bg-orange-500 selection:text-white pb-14">
 <!-- ========================================== -->
@@ -1579,12 +1580,13 @@ Ranking en vivo · <span class="text-green-400">TOP 5</span></h3>
 
     function roundRectPath(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
     function drawLock(ctx,x,y,c){c=c||'#9fdcff';ctx.save();ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=2.2;ctx.beginPath();ctx.arc(x,y-3,4.2,Math.PI,2*Math.PI);ctx.stroke();roundRectPath(ctx,x-6,y-3,12,9.5,2.2);ctx.fill();ctx.restore();}
+    function drawRealQR(ctx,x,y,s,txt){try{if(typeof qrcode!=='function')throw 0;var q=qrcode(0,'M');q.addData(txt);q.make();var n=q.getModuleCount(),pad=Math.max(3,s*.06),c=(s-pad*2)/n;ctx.save();ctx.fillStyle='#ffffff';roundRectPath(ctx,x,y,s,s,Math.max(4,s*.07));ctx.fill();ctx.fillStyle='#0b0d12';for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))ctx.fillRect(Math.floor((x+pad+k*c)*4)/4,Math.floor((y+pad+r*c)*4)/4,Math.ceil(c*4)/4+.05,Math.ceil(c*4)/4+.05);ctx.restore();return true;}catch(e){drawFakeQR(ctx,x+4,y+4,s-8);return false;}}
     function drawFakeQR(ctx,x,y,s){ctx.save();ctx.fillStyle='#f3efe9';roundRectPath(ctx,x-4,y-4,s+8,s+8,6);ctx.fill();const n=7,c=s/n;ctx.fillStyle='#140404';for(let r=0;r<n;r++)for(let col=0;col<n;col++){if(((r*31+col*17+5)%3)===0)ctx.fillRect(x+col*c,y+r*c,c,c);}function finder(fx,fy){ctx.fillStyle='#140404';ctx.fillRect(fx,fy,c*3,c*3);ctx.fillStyle='#f3efe9';ctx.fillRect(fx+c*0.6,fy+c*0.6,c*1.8,c*1.8);ctx.fillStyle='#140404';ctx.fillRect(fx+c,fy+c,c,c);}finder(x,y);finder(x+s-c*3,y);finder(x,y+s-c*3);ctx.restore();}
 
-    function drawVipPass() {
-      const canvas = document.getElementById('vipPassCanvas');
+    function drawVipPass(cv, Wp, Sp) {
+      const canvas = cv || document.getElementById('vipPassCanvas');
       if (!canvas) return;
-      const W = 700, H = 470, S = 2;
+      const W = Wp || 700, H = 470, S = Sp || 2, PRN = W > 760;
       if (canvas.width !== W*S){ canvas.width = W*S; canvas.height = H*S; }
       const ctx = canvas.getContext('2d');
       ctx.setTransform(S,0,0,S,0,0);
@@ -1657,7 +1659,8 @@ Ranking en vivo · <span class="text-green-400">TOP 5</span></h3>
       ctx.fillText(nm, LX, 170);
 
       // Stats: cupos | hora
-      const sY=194, sW=(RW-12)/2, sH=52;
+      const QS=PRN?182:0, RWc=RW-(PRN?QS+18:0);
+      const sY=194, sW=(RWc-12)/2, sH=52;
       [[ 'FECHA', 'DOM 6 DIC' ], ['LARGADA','4:00 PM']].forEach((it,i)=>{
         const x=R+i*(sW+12);
         ctx.fillStyle='rgba(255,255,255,0.06)'; roundRectPath(ctx,x,sY,sW,sH,10); ctx.fill();
@@ -1669,17 +1672,26 @@ Ranking en vivo · <span class="text-green-400">TOP 5</span></h3>
       // Código familiar (protagonista)
       const cY=264, cH=112;
       ctx.save(); const cgr=ctx.createLinearGradient(R,cY,R+RW,cY+cH); cgr.addColorStop(0,'rgba(255,209,0,0.16)'); cgr.addColorStop(1,'rgba(255,209,0,0.03)');
-      ctx.fillStyle=cgr; roundRectPath(ctx,R,cY,RW,cH,12); ctx.fill();
-      ctx.strokeStyle='rgba(255,209,0,0.55)'; ctx.lineWidth=1.5; roundRectPath(ctx,R,cY,RW,cH,12); ctx.stroke();
+      ctx.fillStyle=cgr; roundRectPath(ctx,R,cY,RWc,cH,12); ctx.fill();
+      ctx.strokeStyle='rgba(255,209,0,0.55)'; ctx.lineWidth=1.5; roundRectPath(ctx,R,cY,RWc,cH,12); ctx.stroke();
       ctx.fillStyle='#ffd100'; roundRectPath(ctx,R,cY,6,cH,3); ctx.fill(); ctx.restore();
       ctx.fillStyle='#ffd86a'; ctx.font='700 11px '+O; ctx.fillText('CÓDIGO FAMILIAR', R+20, cY+24);
       drawLock(ctx, R+136, cY+21, '#ffd86a');
       ctx.fillStyle='#ffffff'; ctx.font='700 46px '+F; ctx.fillText('#'+bib, R+18, cY+70);
       ctx.fillStyle='#c9ccd4'; ctx.font='600 10.5px '+O;
-      ctx.fillText('Con este número toda tu familia juega desde', R+20, cY+88);
-      ctx.fillText('otro celular. Solo ustedes lo conocen.', R+20, cY+102);
-      // QR decorativo dentro del bloque
-      drawFakeQR(ctx, R+RW-74, cY+30, 56);
+      const qrU='https://williamg821125-spec.github.io/Cumple-4-Santi/#t='+String(bib).replace(/\D/g,'');
+      if(PRN){
+        ctx.fillText('Con este número juegan desde', R+20, cY+88);
+        ctx.fillText('otro celular. Solo ustedes lo conocen.', R+20, cY+102);
+        const qx=R+RW-QS, qy=sY;
+        ctx.save(); ctx.shadowColor='rgba(0,0,0,.5)'; ctx.shadowBlur=10; ctx.fillStyle='#fff'; roundRectPath(ctx,qx,qy,QS,QS,12); ctx.fill(); ctx.restore();
+        ctx.strokeStyle='#ffd100'; ctx.lineWidth=3; roundRectPath(ctx,qx-1.5,qy-1.5,QS+3,QS+3,13); ctx.stroke();
+        if(/\d{4,}/.test(String(bib))) drawRealQR(ctx, qx, qy, QS, qrU); else drawFakeQR(ctx,qx+14,qy+14,QS-28);
+      } else {
+        ctx.fillText('Juegan desde otro celular.', R+20, cY+88);
+        ctx.fillText('Solo ustedes lo conocen.', R+20, cY+102);
+        if(/\d{4,}/.test(String(bib))) drawRealQR(ctx, R+RW-98, cY+12, 88, qrU); else drawFakeQR(ctx, R+RW-74, cY+30, 56);
+      }
 
       // Banda inferior
       const bY=H-50;
