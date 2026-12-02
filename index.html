@@ -2490,7 +2490,7 @@ function sepAvatar(){if(window.__CERRADA)return '<div class="sav">🏎️</div>'
 
 /* toque en el logo de la parrilla */
 function sepTocar(fam){
- if(!sepAbierto()){sepMostrar('<div class="spad c"><div class="slock">🏁</div><div class="sk">GRACIAS POR CORRER CONMIGO</div><h3>Nos vemos en la meta</h3><p>Al cierre del Gran Prix, el <b>domingo 6 de diciembre a las 5:30 PM</b>, Santi tendrá aquí un mensaje de agradecimiento para cada familia.</p><button class="sbtn" data-x>¡Ahí estaremos! 🏁</button><button class="sbtn2" style="margin-top:9px" id="sepTengo">Tengo un código</button><button class="svolver" data-x>← Volver a la invitación</button></div>');document.getElementById('sepTengo').onclick=function(){sepPedirCodigo(fam);};return;}
+ if(!sepAbierto()){sepMostrar('<div class="spad c"><div class="slock">🏁</div><div class="sk">GRACIAS POR CORRER CONMIGO</div><h3>Nos vemos en la meta</h3><p>Al cierre del Gran Prix, el <b>domingo 6 de diciembre a partir de las 5:30 PM</b>, Santi tendrá aquí un mensaje de agradecimiento para cada familia.</p><button class="sbtn" data-x>¡Ahí estaremos! 🏁</button><button class="sbtn2" style="margin-top:9px" id="sepTengo">Tengo un código</button><button class="svolver" data-x>← Volver a la invitación</button></div>');document.getElementById('sepTengo').onclick=function(){sepPedirCodigo(fam);};return;}
  var mia=(gpLd('gp_fam')||''),cod=(gpLd('gp_bib')||'');
  if(mia&&cod&&famNorm(mia)===famNorm(fam)){sepCargar(cod,fam);return;}
  sepPedirCodigo(fam);}
