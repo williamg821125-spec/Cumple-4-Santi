@@ -2477,7 +2477,7 @@ function sepAvatar(){if(window.__CERRADA)return '<div class="sav">🏎️</div>'
 
 /* toque en el logo de la parrilla */
 function sepTocar(fam){
- if(!sepAbierto()){sepMostrar('<div class="spad c"><div class="slock">🔒</div><div class="sk">SEPARADOR DE ESCUDERÍA</div><h3>Se revela en la fiesta</h3><p>El <b>domingo 6 de diciembre a las 5:30 PM</b> cada familia podrá tocar el logo de su escudería y descubrir su separador.</p><button class="sbtn" data-x>¡Ahí estaremos! 🏁</button><button class="sbtn2" style="margin-top:9px" onclick="sepPedirCodigo(null)">Tengo un código</button></div>');return;}
+ if(!sepAbierto()){sepMostrar('<div class="spad c"><div class="slock">🔒</div><div class="sk">SEPARADOR DE ESCUDERÍA</div><h3>Se revela en la fiesta</h3><p>El <b>domingo 6 de diciembre a las 5:30 PM</b> cada familia podrá tocar el logo de su escudería y descubrir su separador.</p><button class="sbtn" data-x>¡Ahí estaremos! 🏁</button><button class="sbtn2" style="margin-top:9px" id="sepTengo">Tengo un código</button></div>');document.getElementById('sepTengo').onclick=function(){sepPedirCodigo(fam);};return;}
  var mia=(gpLd('gp_fam')||''),cod=(gpLd('gp_bib')||'');
  if(mia&&cod&&famNorm(mia)===famNorm(fam)){sepCargar(cod,fam);return;}
  sepPedirCodigo(fam);}
@@ -2490,7 +2490,7 @@ function sepCargar(cod,fam){
  sepMostrar('<div class="spad c"><div class="sspin"></div><p>Buscando su escudería…</p></div>');
  gpAsk({accion:'tarjeta',cod:cod}).then(function(d){
   if(d&&d.bloqueado){sepTocar(fam);return;}
-  if(d&&d.maestro&&d.todas&&d.todas.length){window.__sepAll=d.todas;sepVer(d.todas[0],0);return;}
+  if(d&&d.maestro&&d.todas&&d.todas.length){window.__sepAll=d.todas;var _k=0;if(fam){for(var _j=0;_j<d.todas.length;_j++)if(famNorm(d.todas[_j].familia)===famNorm(fam)){_k=_j;break;}}sepVer(d.todas[_k],_k);return;}
   if(!d){sepPedirCodigo(fam,'No pudimos conectarnos. Revisa tu internet e intenta de nuevo.');return;}
   if(!d.ok||!d.a||d.idx<0){sepPedirCodigo(fam,d&&d.ocupado?'Hay muchas personas abriendo su separador. Intenta en un minuto.':'Ese código no corresponde a ninguna escudería.');return;}
   if(fam&&famNorm(d.familia)!==famNorm(fam)){sepPedirCodigo(fam,'Ese código es de otra familia.');return;}
