@@ -40,6 +40,7 @@ try{ if(location.hash) history.replaceState(null,'',location.pathname+location.s
 /* ===== DÍA SORPRESA ===== */
 #spLayer{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
 #spLayer i{position:absolute;top:-30px;width:7px;height:7px;opacity:.45;animation:spFall linear infinite}
+#spLayer i.mon{width:16px;height:16px;border-radius:50%;opacity:.55;background:radial-gradient(circle at 35% 30%,#fff6b0,#ffd100 45%,#c98a00 75%);box-shadow:0 0 0 2px #0a46ff,0 0 10px rgba(255,209,0,.6)}
 @keyframes spFall{0%{transform:translateY(-40px) rotate(0)}100%{transform:translateY(110vh) rotate(360deg)}}
 #spBanner{position:relative;z-index:6;margin:12px auto 0;max-width:440px;border-radius:18px;overflow:hidden;text-align:center;isolation:isolate;
  background:radial-gradient(120% 140% at 50% 120%,#ff6a00 0%,rgba(255,106,0,0) 45%),linear-gradient(160deg,#0a2a8c,#020617 70%);
@@ -2432,14 +2433,16 @@ function gpCajaReclamar(){var fam=(gpLd('gp_fam')||'').trim();GP_CAJA_RES=gpAsk(
 function gpCajaFin(){ if(!G.caja||!GP_CAJA_RES)return; var fam=(gpLd('gp_fam')||'').trim();var p=GP_CAJA_RES;GP_CAJA_RES=null;
  p.then(function(d){if(d&&(d.gano||d.ya))gpSv('gp_sorpresa_'+famNorm(fam),'1');if(d&&d.gano){setTimeout(function(){spModal(fam)},700);setTimeout(function(){try{cargarRanking(true)}catch(e){}},1500);}});}
 var FLAG='<svg viewBox="0 0 40 40" class="sp-flag"><rect x="3" y="3" width="3" height="35" rx="1.5" fill="#ddd"/><rect x="6" y="4" width="28" height="18" fill="#fff"/><path fill="#111" d="M6 4h7v6H6zM20 4h7v6h-7zM13 10h7v6h-7zM27 10h7v6h-7zM6 16h7v6H6zM20 16h7v6h-7z"/></svg>';
-function spDecorar(){
+function spDecorar(modo){
  if(document.getElementById('spLayer'))return;
- document.body.classList.add('dia-sorpresa');
+ var MON=modo==='monedas';
+ document.body.classList.add(MON?'dia-monedas':'dia-sorpresa');
  var L=document.createElement('div');L.id='spLayer';var col=['#ffd100','#ff6a00','#0a46ff','#ffffff','#38bdf8'],s='';
  for(var i=0;i<14;i++){s+='<i style="left:'+(Math.random()*100)+'%;background:'+col[i%5]+';animation-duration:'+(8+Math.random()*7)+'s;animation-delay:-'+(Math.random()*14)+'s"></i>';}
+ if(MON)for(var j=0;j<7;j++){s+='<i class="mon" style="left:'+(Math.random()*100)+'%;animation-duration:'+(9+Math.random()*6)+'s;animation-delay:-'+(Math.random()*14)+'s"></i>';}
  L.innerHTML=s;document.body.appendChild(L);
  var B=document.createElement('div');B.id='spBanner';
- B.innerHTML='<div class="chk"></div><div class="stripes"></div><span class="fl l">'+FLAG.replace('class="sp-flag"','')+'</span><span class="fl r">'+FLAG.replace('class="sp-flag"','')+'</span><div class="in"><div class="k">GRAN PRIX DE SANTI · HOY</div><div class="t">¡DÍA SORPRESA!</div><div class="s">Atrapa la <b>caja ❓</b> en la pista… ¡algunas escuderías se llevarán una <b>mini sorpresa</b>! 🏎️💨</div></div><div class="chk"></div>';
+ B.innerHTML='<div class="chk"></div><div class="stripes"></div><span class="fl l">'+FLAG.replace('class="sp-flag"','')+'</span><span class="fl r">'+FLAG.replace('class="sp-flag"','')+'</span>'+(MON?'<div class="in"><div class="k">GRAN PRIX DE SANTI · HOY · ÚLTIMO DÍA</div><div class="t">¡MONEDAS DE SANTI!</div><div class="s">Atrapa en la pista las <b>monedas con la cara de Santi</b>: cada una suma <b>+200</b>. ¡La carrera cierra hoy a las <b>9:00 PM</b>! 🏁</div></div>':'<div class="in"><div class="k">GRAN PRIX DE SANTI · HOY</div><div class="t">¡DÍA SORPRESA!</div><div class="s">Atrapa la <b>caja ❓</b> en la pista… ¡algunas escuderías se llevarán una <b>mini sorpresa</b>! 🏎️💨</div></div>')+'<div class="chk"></div>';
  document.body.insertBefore(B,document.body.firstChild);
  ['gameSection','rankingVivoSection','familiasSection','vipPassSection'].forEach(function(id,k){var el=document.getElementById(id);if(!el)return;var c=el.querySelector('.race-slide-card')||el.firstElementChild||el;if(getComputedStyle(c).position==='static')c.style.position='relative';
   var w=document.createElement('div');w.innerHTML=FLAG;var bw=w.firstChild;bw.style[(k%2?'right':'left')]='14px';c.appendChild(bw);});
@@ -2454,7 +2457,7 @@ function spModal(fam){var m=document.getElementById('spModal');if(!m){m=document
  m.classList.add('open');
  try{spConfeti(m.querySelector('#spConf'))}catch(e){}
  try{[523,659,784,1047,1319].forEach(function(f,i){setTimeout(function(){playBeep(f,.12)},i*110)})}catch(e){}}
-(function(){try{if(gpEsSorpresa())spDecorar();}catch(e){}})();
+(function(){try{if(gpEsSorpresa())spDecorar();else if(gpEsBonus()){spDecorar('monedas');setTimeout(function(){try{var cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998';document.body.appendChild(cv);spConfeti(cv);setTimeout(function(){cv.remove();},4500);}catch(e){}},700);}}catch(e){}})();
 </script>
 <script>try{document.getElementById('logoCasa').innerHTML=famLogoCasa(150);}catch(e){}</script>
 <script>
