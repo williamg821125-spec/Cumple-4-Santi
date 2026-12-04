@@ -40,7 +40,8 @@ try{ if(location.hash) history.replaceState(null,'',location.pathname+location.s
 /* ===== DÍA SORPRESA ===== */
 #spLayer{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
 #spLayer i{position:absolute;top:-30px;width:7px;height:7px;opacity:.45;animation:spFall linear infinite}
-#spLayer i.mon{width:16px;height:16px;border-radius:50%;opacity:.55;background:radial-gradient(circle at 35% 30%,#fff6b0,#ffd100 45%,#c98a00 75%);box-shadow:0 0 0 2px #0a46ff,0 0 10px rgba(255,209,0,.6)}
+body.gp-corriendo #spLayer{display:none}body.gp-corriendo *,body.gp-corriendo *:before,body.gp-corriendo *:after{animation-play-state:paused!important}
+#spLayer i.mon{width:16px;height:16px;border-radius:50%;opacity:.55;background:radial-gradient(circle at 35% 30%,#fff6b0,#ffd100 45%,#c98a00 75%);border:2px solid #0a46ff}
 @keyframes spFall{0%{transform:translateY(-40px) rotate(0)}100%{transform:translateY(110vh) rotate(360deg)}}
 #spBanner{position:relative;z-index:6;margin:12px auto 0;max-width:440px;border-radius:18px;overflow:hidden;text-align:center;isolation:isolate;
  background:radial-gradient(120% 140% at 50% 120%,#ff6a00 0%,rgba(255,106,0,0) 45%),linear-gradient(160deg,#0a2a8c,#020617 70%);
@@ -2077,7 +2078,7 @@ function gpStep(dt){
 }
 function gpLoop(ts){if(G.st!=='run')return;if(!GP_PERF.done){if(GP_PERF.n===0)GP_PERF.t=ts;GP_PERF.n++;if(GP_PERF.n===90){GP_PERF.done=true;var fps=89000/(ts-GP_PERF.t);if(fps<50&&GP_DPR>1){gpSetDPR(Math.max(1,GP_DPR-0.75));}}}const dt=Math.min(2,Math.max(.5,(ts-G.last)/16.67||1));G.last=ts;if(gpStep(dt)!==false){gpDraw();if((G.hc=((G.hc|0)+1))%4===0)gpHud();gpRaf=requestAnimationFrame(gpLoop)}}
 function gpColoresFamilia(){try{var fam=(gpLd('gp_fam')||'').trim();if(!fam||!window.__famList)return null;var L=window.__famList,k=famNorm(fam);for(var i=0;i<L.length;i++)if(famNorm(L[i])===k)return famPal(i);}catch(e){}return null;}
-function gpStart(){
+function gpStart(){try{document.body.classList.add('gp-corriendo');}catch(e){}
  if(!gpAbierto()){ if($g('gpMsg'))$g('gpMsg').innerHTML='<span class="text-yellow-300 font-racing font-black text-sm">🏁 CARRERA FINALIZADA</span><br>Las clasificaciones cerraron el viernes 4 de diciembre a las 9:00 PM. ¡Mira la familia ganadora en el Ranking!'; try{var rs=$g('rankingVivoSection'); if(rs) rs.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){} return; }
  if($g('gpTitle')){$g('gpTitle').textContent='PISTA DE SANTI';$g('gpTitle').className='font-racing text-2xl font-black text-yellow-400 uppercase italic mb-1'}
  sfx(initAudio);sfx(()=>playEngineRev(true));
@@ -2092,8 +2093,8 @@ function gpBoost(){
  if(G.nitro>=30&&G.bt<=0){G.nitro-=30;G.bt=62;sfx(playNitroBoostSound);sfx(()=>playEngineRev());gpBurst(G.px,GPY,'#19b7ff',16)}
  else if(G.bt<=0){G.sinNitro=48;var nb=$g('gpNitroBtn');if(nb){nb.classList.add('gp-noNitro');setTimeout(function(){nb.classList.remove('gp-noNitro')},260);}sfx(()=>playBeep(110,.07));}
 }
-function gpOver(){
- G.st='over';document.body.classList.remove('gp-playing');const sc=gpScore();gpBurst(G.px,GPY,'#ff6a00',30);sfx(playTireScreech);sfx(()=>playBeep(120,.4));
+function gpOver(){try{document.body.classList.remove('gp-corriendo');}catch(e){}
+ G.st='over';document.body.classList.remove('gp-playing','gp-corriendo');const sc=gpScore();gpBurst(G.px,GPY,'#ff6a00',30);sfx(playTireScreech);sfx(()=>playBeep(120,.4));
  const _fam=((($g('guestName')||{}).value||'').trim());
  const _fk=_fam?('gp_best_'+_fam.toLowerCase()):'gp_best';
  const _prevBest=_fam?(+gpLd(_fk)||0):gpBest;
@@ -2442,7 +2443,7 @@ function spDecorar(modo){
  if(MON)for(var j=0;j<7;j++){s+='<i class="mon" style="left:'+(Math.random()*100)+'%;animation-duration:'+(9+Math.random()*6)+'s;animation-delay:-'+(Math.random()*14)+'s"></i>';}
  L.innerHTML=s;document.body.appendChild(L);
  var B=document.createElement('div');B.id='spBanner';
- B.innerHTML='<div class="chk"></div><div class="stripes"></div><span class="fl l">'+FLAG.replace('class="sp-flag"','')+'</span><span class="fl r">'+FLAG.replace('class="sp-flag"','')+'</span>'+(MON?'<div class="in"><div class="k">GRAN PRIX DE SANTI · HOY · ÚLTIMO DÍA</div><div class="t">¡MONEDAS DE SANTI!</div><div class="s">Atrapa en la pista las <b>monedas con la cara de Santi</b>: cada una suma <b>+200</b>. ¡La carrera cierra hoy a las <b>9:00 PM</b>! 🏁</div></div>':'<div class="in"><div class="k">GRAN PRIX DE SANTI · HOY</div><div class="t">¡DÍA SORPRESA!</div><div class="s">Atrapa la <b>caja ❓</b> en la pista… ¡algunas escuderías se llevarán una <b>mini sorpresa</b>! 🏎️💨</div></div>')+'<div class="chk"></div>';
+ B.innerHTML='<div class="chk"></div><div class="stripes"></div><span class="fl l">'+FLAG.replace('class="sp-flag"','')+'</span><span class="fl r">'+FLAG.replace('class="sp-flag"','')+'</span>'+(MON?'<div class="in"><div class="k">GRAN PRIX DE SANTI · HOY · ÚLTIMO DÍA</div><div class="t">¡MONEDAS DE SANTI!</div><div class="s">Atrapa en la pista las <b>monedas con la cara de Santi</b>: cada una suma <b>+200</b>. <b>Gana solo la familia que llegue en primer lugar</b>, la de más puntos. ¡La carrera cierra hoy a las <b>9:00 PM</b>! 🏁</div></div>':'<div class="in"><div class="k">GRAN PRIX DE SANTI · HOY</div><div class="t">¡DÍA SORPRESA!</div><div class="s">Atrapa la <b>caja ❓</b> en la pista… ¡algunas escuderías se llevarán una <b>mini sorpresa</b>! 🏎️💨</div></div>')+'<div class="chk"></div>';
  document.body.insertBefore(B,document.body.firstChild);
  ['gameSection','rankingVivoSection','familiasSection','vipPassSection'].forEach(function(id,k){var el=document.getElementById(id);if(!el)return;var c=el.querySelector('.race-slide-card')||el.firstElementChild||el;if(getComputedStyle(c).position==='static')c.style.position='relative';
   var w=document.createElement('div');w.innerHTML=FLAG;var bw=w.firstChild;bw.style[(k%2?'right':'left')]='14px';c.appendChild(bw);});
