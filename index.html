@@ -2078,7 +2078,7 @@ function gpStep(dt){
 }
 function gpLoop(ts){if(G.st!=='run')return;if(!GP_PERF.done){if(GP_PERF.n===0)GP_PERF.t=ts;GP_PERF.n++;if(GP_PERF.n===90){GP_PERF.done=true;var fps=89000/(ts-GP_PERF.t);if(fps<50&&GP_DPR>1){gpSetDPR(Math.max(1,GP_DPR-0.75));}}}const dt=Math.min(2,Math.max(.5,(ts-G.last)/16.67||1));G.last=ts;if(gpStep(dt)!==false){gpDraw();if((G.hc=((G.hc|0)+1))%4===0)gpHud();gpRaf=requestAnimationFrame(gpLoop)}}
 function gpColoresFamilia(){try{var fam=(gpLd('gp_fam')||'').trim();if(!fam||!window.__famList)return null;var L=window.__famList,k=famNorm(fam);for(var i=0;i<L.length;i++)if(famNorm(L[i])===k)return famPal(i);}catch(e){}return null;}
-function gpStart(){try{document.body.classList.add('gp-corriendo');}catch(e){}
+function gpStart(){try{document.body.classList.add('gp-corriendo');}catch(e){}try{if(confettiAnimId){cancelAnimationFrame(confettiAnimId);confettiAnimId=null;}confettiParticles.length=0;var _cc=document.getElementById('raceConfettiCanvas');if(_cc)_cc.getContext('2d').clearRect(0,0,_cc.width,_cc.height);}catch(e){}
  if(!gpAbierto()){ if($g('gpMsg'))$g('gpMsg').innerHTML='<span class="text-yellow-300 font-racing font-black text-sm">🏁 CARRERA FINALIZADA</span><br>Las clasificaciones cerraron el viernes 4 de diciembre a las 9:00 PM. ¡Mira la familia ganadora en el Ranking!'; try{var rs=$g('rankingVivoSection'); if(rs) rs.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){} return; }
  if($g('gpTitle')){$g('gpTitle').textContent='PISTA DE SANTI';$g('gpTitle').className='font-racing text-2xl font-black text-yellow-400 uppercase italic mb-1'}
  sfx(initAudio);sfx(()=>playEngineRev(true));
@@ -2111,7 +2111,6 @@ function gpOver(){try{document.body.classList.remove('gp-corriendo');}catch(e){}
   if($g('gpTitle')){$g('gpTitle').textContent='¡BUEN INTENTO!';}
   $g('gpMsg').innerHTML='<span class="text-white text-sm">Lograste <b class="text-orange-400">'+sc+' puntos</b></span><br>'+'<span class="text-yellow-300 font-racing text-xs mt-2 inline-block">Regístrate arriba para concursar por el premio y aparecer en el podio.</span>';
  }
- try{triggerRaceConfettiExplosion()}catch(e){}
  if(_fam&&typeof cargarRanking==='function'){setTimeout(function(){try{cargarRanking(true)}catch(e){}},2500);setTimeout(function(){try{cargarRanking(true)}catch(e){}},7000);}
 
  if(!isSoundMuted){if(menuWasPlaying)startBackgroundMusic('menu');else stopBackgroundMusic()}
