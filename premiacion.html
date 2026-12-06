@@ -43,12 +43,12 @@ button.s.wait{opacity:.45;filter:grayscale(.6)}
 </header>
 <p id="estado" style="text-align:center;margin:2px 0 0;color:#ffd100;font:700 14px CP;transition:opacity .6s">Preparando sonidos…</p>
 <div class="grid">
- <button class="s" data-k="luces" style="--bg:linear-gradient(160deg,#334155,#1e293b);--sh:#0f172a"><span class="n">1</span><span class="i">🚦</span><span class="t">¡Atención!</span><span class="d">Luces de largada y arranque</span></button>
- <button class="s" data-k="suspenso" style="--bg:linear-gradient(160deg,#4338ca,#312e81);--sh:#1e1b4b"><span class="n">2</span><span class="i">🥁</span><span class="t">Suspenso</span><span class="d">Subida e impacto</span></button>
- <button class="s" data-k="tercero" style="--bg:linear-gradient(160deg,#c2793c,#7c3f12);--sh:#3b1d08"><span class="n">3</span><span class="i">🥉</span><span class="t">3.er lugar</span><span class="d">Pasada de F1 + podio</span></button>
- <button class="s" data-k="segundo" style="--bg:linear-gradient(160deg,#cbd5e1,#64748b);--sh:#1e293b"><span class="n">4</span><span class="i">🥈</span><span class="t">2.º lugar</span><span class="d">Fanfarria de transmisión</span></button>
- <button class="s full" data-k="primero" style="--bg:linear-gradient(160deg,#ef4444,#991b1b);--sh:#450a0a"><span class="n">5</span><span class="i">🥇</span><span class="t">1.er lugar</span><span class="d">Himno + ovación de la tribuna</span></button>
- <button class="s full" data-k="campeon" style="--bg:linear-gradient(160deg,#ffd100,#f59e0b 55%,#b45309);--sh:#78350f;color:#1a1200"><span class="n">6</span><span class="i">🏆</span><span class="t">¡Campeón del Gran Prix!</span><span class="d">Pasada de F1, himno completo, champaña y ovación</span></button>
+ <button class="s" data-k="luces" style="--bg:linear-gradient(160deg,#334155,#1e293b);--sh:#0f172a"><span class="n">1</span><span class="i">🚦</span><span class="t">¡Atención!</span><span class="d">Bips de largada y pasada de carro</span></button>
+ <button class="s" data-k="suspenso" style="--bg:linear-gradient(160deg,#4338ca,#312e81);--sh:#1e1b4b"><span class="n">2</span><span class="i">🥁</span><span class="t">Suspenso</span><span class="d">Redoble de tambor</span></button>
+ <button class="s" data-k="tercero" style="--bg:linear-gradient(160deg,#c2793c,#7c3f12);--sh:#3b1d08"><span class="n">3</span><span class="i">🥉</span><span class="t">3.er lugar</span><span class="d">Pasada de carro + trompetas</span></button>
+ <button class="s" data-k="segundo" style="--bg:linear-gradient(160deg,#cbd5e1,#64748b);--sh:#1e293b"><span class="n">4</span><span class="i">🥈</span><span class="t">2.º lugar</span><span class="d">Gran fanfarria + aplausos</span></button>
+ <button class="s full" data-k="primero" style="--bg:linear-gradient(160deg,#ef4444,#991b1b);--sh:#450a0a"><span class="n">5</span><span class="i">🥇</span><span class="t">1.er lugar</span><span class="d">Impacto, trompetas y ovación de la tribuna</span></button>
+ <button class="s full" data-k="campeon" style="--bg:linear-gradient(160deg,#ffd100,#f59e0b 55%,#b45309);--sh:#78350f;color:#1a1200"><span class="n">6</span><span class="i">🏆</span><span class="t">¡Campeón del Gran Prix!</span><span class="d">Pasada, impacto, fanfarria majestuosa, ovación y fuegos artificiales</span></button>
 </div>
 <button class="stop" id="stop">■ DETENER SONIDO</button>
 <p class="tip">Abre esta página con internet antes de empezar. Si tienes un parlante Bluetooth, conéctalo: se oirá mucho mejor. Si el celular está en silencio (iPhone), quita el modo silencio.</p>
@@ -221,10 +221,11 @@ var OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
 function clearOn(){btns.forEach(function(b){b.classList.remove('on')});}
 function renderOne(k){return new Promise(function(res,rej){var sr=44100,c=new OAC(2,Math.ceil(sr*LEN[k]),sr);build(c);S[k](0.03);
  var p=c.startRendering();if(p&&p.then)p.then(res,rej);else c.oncomplete=function(e){res(e.renderedBuffer)};});}
+var DEC=null;function cargarMp3(k){if(!DEC)DEC=new AC();return fetch('sonidos/'+k+'.mp3?v=3').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer();}).then(function(ab){return new Promise(function(res,rej){var p=DEC.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej);});});}
 function prepararTodo(){var ks=Object.keys(LEN),n=0;btns.forEach(function(b){b.classList.add('wait')});
  (function sig(i){if(i>=ks.length){stat.textContent='✅ Sonidos listos';setTimeout(function(){stat.style.opacity='.0'},2500);return;}
   var k=ks[i];stat.textContent='Preparando sonidos… '+(i+1)+' de '+ks.length;
-  setTimeout(function(){renderOne(k).then(function(b){BUF[k]=b;var el=document.querySelector('[data-k="'+k+'"]');if(el)el.classList.remove('wait');sig(i+1);},function(e){stat.textContent='⚠️ Error preparando '+k+': '+(e&&e.message||e);sig(i+1);});},30);
+  setTimeout(function(){cargarMp3(k).catch(function(){return renderOne(k);}).then(function(b){BUF[k]=b;var el=document.querySelector('[data-k="'+k+'"]');if(el)el.classList.remove('wait');sig(i+1);},function(e){stat.textContent='⚠️ Error preparando '+k+': '+(e&&e.message||e);sig(i+1);});},30);
  })(0);}
 function play(k,b){
  try{unlockIOS();
