@@ -76,7 +76,7 @@ function build(c){
  var pres=c.createBiquadFilter();pres.type='peaking';pres.frequency.value=2600;pres.Q.value=.7;pres.gain.value=4.5;
  var air=c.createBiquadFilter();air.type='highshelf';air.frequency.value=7000;air.gain.value=2;
  var comp=c.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=8;comp.ratio.value=6;comp.attack.value=.004;comp.release.value=.16;
- var mk=c.createGain();mk.gain.value=3.4;
+ var mk=c.createGain();mk.gain.value=4.1;
  var sat=c.createWaveShaper();sat.curve=curve(function(x){return Math.tanh(x*1.25)/Math.tanh(1.25)*.985;});
  sum.connect(hp);hp.connect(mud);mud.connect(pres);pres.connect(air);air.connect(comp);comp.connect(mk);mk.connect(sat);sat.connect(c.destination);
 }
